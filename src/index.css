@@ -1,0 +1,897 @@
+:root{font-family:Georgia,'Times New Roman',serif;color:#eee8dc;background:#05070b;--ivory:#eee8dc;--muted:#a59e9a;--ink:#08090d;--plum:#32273b;--plum-light:#65506f;--brass:#b89555;--brass-bright:#e0bd73;--green:#6ac08c;--blue:#7aa8d7;--ui:'Segoe UI',Tahoma,sans-serif;--display:'Franklin Gothic Condensed','Arial Narrow',Impact,sans-serif}*{box-sizing:border-box}html,body,#root{width:100%;height:100%}body{margin:0;min-width:320px;min-height:100vh;overflow:hidden;background:#05070b}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--brass-bright);outline-offset:4px}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* Title — same material and lighting language as the mission. */
+.title-screen-new{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;background:#07080c}.title-art{position:absolute;inset:0;background:linear-gradient(90deg,transparent 34%,#06070bd9 72%,#06070bf7),url('/assets/locations/IMG_9635.PNG') 45% center/cover no-repeat;filter:saturate(.86) contrast(1.08)}.title-art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 58%,#43c68c1d,transparent 29%),linear-gradient(115deg,#79b8ff17,transparent 35%)}.title-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#02030938,transparent 52%,#020309c7),radial-gradient(ellipse at 60% 50%,transparent 20%,#030408b8 100%)}.title-copy{position:relative;z-index:2;width:min(610px,48vw);padding:8vh 7vw 6vh 3vw;display:flex;flex-direction:column;align-items:flex-start}.title-copy>small,.completion>small,.decision-copy>small,.development-panel>small{font:600 .64rem var(--ui);letter-spacing:.28em;text-transform:uppercase;color:var(--green)}.title-copy h1{font:700 clamp(5.5rem,11vw,10rem)/.78 var(--display);margin:.18em 0 .12em;letter-spacing:.035em;text-shadow:0 3px 0 #151119,0 0 32px #a9c6da24}.tagline{font-size:clamp(1.35rem,2.2vw,2rem);font-style:italic;color:#d6cbd7}.title-rule{width:82px;height:1px;background:linear-gradient(90deg,var(--brass-bright),transparent);margin:1.25rem 0}.title-copy>p:not(.tagline){max-width:38rem;margin:0;font-size:1.12rem;line-height:1.68;color:#b9b1b5}.title-copy strong{color:#fff}.title-actions{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}.primary,.secondary{border:1px solid var(--brass);padding:.82rem 1.25rem;background:linear-gradient(180deg,#d3ad67,#9c783f);color:#17120d;font:700 .68rem var(--ui);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 1px #f7d89a80,0 8px 24px #0008;transition:.2s}.primary:hover,.secondary:hover{filter:brightness(1.12);transform:translateY(-1px)}.secondary{background:#0d0c11b8;color:#e7ded4;border-color:#6d604f}.title-copy footer{margin-top:3rem;font:600 .59rem var(--ui);letter-spacing:.17em;text-transform:uppercase;color:#787176}
+
+/* Full-viewport cinematic stage. */
+.lab-game{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#05070b;isolation:isolate}.lab-backdrop{position:absolute;inset:-4%;z-index:-3;background:url('/assets/locations/IMG_9635.PNG') center/cover no-repeat;filter:blur(22px) brightness(.22) saturate(.75);transform:scale(1.05)}.world{position:absolute;z-index:0;top:0;left:50%;width:max(100vw,177.7778vh);height:max(100vh,56.25vw);transform:translateX(-50%);overflow:hidden;background:#080a0f;box-shadow:0 0 80px #000}.scene-art{position:absolute;inset:0;background:url('/assets/locations/IMG_9635.PNG') center/100% 100% no-repeat;filter:saturate(.9) brightness(.74) contrast(1.08)}.scene-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0307132e,transparent 49%,#02050b9c 100%),radial-gradient(ellipse at center,transparent 42%,#02030991 100%)}.rain-layer{position:absolute;left:28%;top:0;width:42%;height:67%;opacity:.36;mix-blend-mode:screen;background:repeating-linear-gradient(105deg,transparent 0 12px,#c6ddff1a 13px,#c6ddff0b 14px,transparent 15px);mask-image:linear-gradient(#000,transparent 92%);animation:rainDrift 2.8s linear infinite}.storm-flash{position:absolute;inset:0;background:radial-gradient(circle at 42% 20%,#c9dcffb5,transparent 45%);mix-blend-mode:screen;opacity:0;animation:stormFlash 12s infinite}.chemical-bloom{position:absolute;left:0;bottom:0;width:51%;height:58%;background:radial-gradient(ellipse at 32% 75%,#38e88428,transparent 56%);filter:blur(11px);mix-blend-mode:screen;animation:bloomPulse 5.5s ease-in-out infinite}.candle-bloom{position:absolute;right:6%;top:20%;width:30%;height:43%;background:radial-gradient(circle at 50% 42%,#ffbb6222,transparent 55%);filter:blur(8px);animation:candleFlicker 2.6s steps(4) infinite}.low-fog{position:absolute;left:-5%;right:-5%;bottom:-2%;height:29%;opacity:.42;background:radial-gradient(ellipse at 30% 75%,#b4ccd344,transparent 40%),radial-gradient(ellipse at 72% 85%,#7c9d9d35,transparent 44%);filter:blur(18px);animation:fogMove 14s ease-in-out infinite alternate}.foreground-occlusion{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#03050bb8 0 2%,transparent 8% 91%,#0203098f 100%),linear-gradient(180deg,transparent 73%,#0203098c 100%);box-shadow:inset 0 0 90px #0102059e}
+
+/* Refined characters matched to the painted scene. */
+.doctor-actor{position:absolute;z-index:20;width:8.2%;min-width:104px;max-width:148px;aspect-ratio:1230/1278;transform:translate(-50%,-88%);transform-origin:50% 96%;filter:drop-shadow(0 15px 13px #000c);transition:left .035s linear,top .035s linear;pointer-events:none}.doctor-actor img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.82) brightness(.83) contrast(1.04) drop-shadow(-8px -4px 9px #5ba9ff26) drop-shadow(8px -3px 8px #ffb55c1c)}.doctor-shadow{position:absolute;left:9%;right:6%;bottom:1%;height:7%;border-radius:50%;background:#020305c2;filter:blur(5px)}.doctor-actor.facing-left{transform:translate(-50%,-88%) scaleX(-1)}.doctor-actor.walking{animation:doctorWalk .38s ease-in-out infinite alternate}.doctor-actor.walking img{animation:coatSway .5s ease-in-out infinite alternate}
+.creature-actor{position:absolute;z-index:15;left:53.3%;top:52.5%;width:43.5%;height:auto;aspect-ratio:1.95;margin:0;transform:rotate(-1.5deg);transform-origin:55% 80%;pointer-events:none;filter:drop-shadow(0 20px 14px #000d)}.creature-raster-wrap{position:absolute;inset:0;transform-origin:50% 65%;animation:creatureBreath 5s ease-in-out infinite}.creature-raster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .65s ease,filter .65s ease;filter:saturate(.82) brightness(.84) contrast(1.04) drop-shadow(-10px -4px 10px #62b2ff24) drop-shadow(8px -2px 9px #f1ad6325)}.creature-raster-reaching{opacity:0}.creature-raster-reaching.active{opacity:1}.creature-raster-reaching.active+.creature-breath-highlight{opacity:.85}.creature-contact-shadow{position:absolute;left:5%;right:4%;bottom:5%;height:18%;border-radius:50%;background:radial-gradient(ellipse,#010204d1 0 45%,transparent 72%);filter:blur(8px)}.creature-light{position:absolute;border-radius:50%;filter:blur(28px);mix-blend-mode:screen;opacity:.36}.creature-light-cold{left:3%;top:4%;width:33%;height:58%;background:#6aa8ff}.creature-light-green{left:5%;bottom:3%;width:42%;height:31%;background:#49d886}.creature-breath-highlight{position:absolute;left:29%;top:18%;width:39%;height:30%;opacity:.35;background:radial-gradient(ellipse,#bce3b52b,transparent 70%);mix-blend-mode:screen;transition:.5s}.creature-eye-glint{position:absolute;width:4px;height:4px;border-radius:50%;background:#e8ffcf;box-shadow:0 0 7px #bfff96;opacity:0}.restraint-strap{position:absolute;height:4.5%;background:linear-gradient(#9b7654,#39281f 44%,#846344);border:1px solid #1d1512;box-shadow:0 4px 6px #000b;opacity:0;transition:.45s}.restraint-strap-chest{left:34%;top:37%;width:37%;transform:rotate(16deg)}.restraint-strap-wrist{left:65%;top:27%;width:17%;transform:rotate(55deg)}.performance-sleeping .restraint-strap,.performance-stirring .restraint-strap,.performance-watching .restraint-strap,.performance-restrain .restraint-strap{opacity:.9}.performance-sleeping .creature-raster-wrap{animation-duration:8s;filter:saturate(.7) brightness(.78)}.performance-stirring .creature-raster-wrap{animation:creatureFirstBreath 2.7s ease-out infinite}.performance-watching .creature-raster-wrap{animation:guardedBreath 2.2s ease-in-out infinite}.performance-reaching .creature-raster-wrap{animation:uncertainReach 3.6s ease-in-out infinite}.performance-comfort .creature-raster-wrap{animation:comfortSettle 4.8s ease-in-out infinite}.performance-comfort .creature-raster{filter:saturate(.9) brightness(.92) contrast(1.02) drop-shadow(0 0 18px #72d79c46)}.performance-command .creature-raster-wrap{animation:commandRecoil 3.2s ease-out both}.performance-command .creature-raster{filter:saturate(.68) brightness(.78) contrast(1.12)}.performance-restrain .creature-raster-wrap{animation:restraintStruggle .35s ease-in-out 8 alternate}.performance-restrain.is-settled .creature-raster-wrap{animation:exhaustedBreath 5.8s ease-in-out infinite}.performance-restrain .creature-raster{filter:saturate(.77) brightness(.75) contrast(1.18)}.phase-power .chemical-bloom,.phase-creature .chemical-bloom,.phase-decision .chemical-bloom,.phase-reaction .chemical-bloom,.phase-complete .chemical-bloom{opacity:1;filter:blur(7px);animation-duration:2.9s}
+
+/* Localized interaction language instead of floating diamonds. */
+.hotspot{position:absolute;z-index:25;width:48px;height:48px;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer}.hotspot-glint{position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:#f0cd7d;border:1px solid #ffe4a4;box-shadow:0 0 8px #ffd787,0 0 22px #e6b95a;animation:objectGlint 2.6s ease-in-out infinite}.hotspot:before{content:'';position:absolute;inset:8px;border:1px solid #e0b9614d;border-radius:50%;opacity:.5;animation:glintHalo 2.6s ease-in-out infinite}.hotspot em{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;padding:.32rem .52rem;background:#08090ddd;border:1px solid #856f4b;color:#e9dfcf;font:600 .56rem var(--ui);letter-spacing:.13em;text-transform:uppercase;opacity:0;transition:.2s;box-shadow:0 6px 18px #000b}.hotspot:hover em,.hotspot:focus-visible em,.hotspot.near em{opacity:1}.hotspot.done{opacity:.23}.hotspot.done .hotspot-glint{animation:none;box-shadow:0 0 5px #bda36b}.coil-energy{position:absolute;z-index:7;left:9%;top:13%;width:15%;height:39%;opacity:.18;filter:drop-shadow(0 0 14px #90c3ff);transition:opacity .8s}.coil-energy i{position:absolute;left:50%;top:3%;width:2px;height:65%;background:#d9ebff;transform:rotate(21deg);clip-path:polygon(50% 0,100% 32%,30% 51%,84% 70%,0 100%,45% 68%,0 46%);animation:arcJitter .32s steps(2) infinite}.coil-energy i:nth-child(2){left:69%;top:20%;height:55%;transform:rotate(-18deg)}.coil-energy i:nth-child(3){left:35%;top:9%;height:52%;transform:rotate(35deg)}.phase-power .coil-energy,.phase-creature .coil-energy,.phase-decision .coil-energy,.phase-reaction .coil-energy,.phase-complete .coil-energy{opacity:.86}.interact-prompt{position:fixed;z-index:45;left:50%;bottom:8.2%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto;column-gap:.62rem;align-items:center;padding:.48rem .78rem .5rem;background:linear-gradient(180deg,#18151bed,#08090df5);border:1px solid #856d47;border-top-color:#d0aa66;color:#d9d0c4;box-shadow:inset 0 1px #f2d59a1f,0 8px 28px #000c;cursor:pointer}.interact-prompt kbd{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border:1px solid #c8a05d;background:#1f1812;color:#f1cf86;font:700 .72rem var(--ui);box-shadow:inset 0 0 0 2px #0c0a08}.interact-prompt span{font:600 .5rem var(--ui);letter-spacing:.17em;text-transform:uppercase;color:#9e927f}.interact-prompt strong{font:600 .72rem Georgia,serif;color:#f0e8dc}
+
+/* Restrained diegetic HUD. */
+.mission-hud{position:fixed;z-index:50;inset:0 0 auto;pointer-events:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:18px 24px;background:linear-gradient(180deg,#03050bd1,transparent)}.brand-lockup,.objective-plaque,.journal-button{pointer-events:auto}.brand-lockup{display:flex;align-items:baseline;gap:.8rem;text-shadow:0 2px 6px #000}.brand-lockup b{font:700 1.34rem var(--display);letter-spacing:.13em}.brand-lockup span{font:600 .52rem var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#aaa0a0}.objective-plaque{min-width:min(420px,44vw);padding:.55rem 1.2rem .63rem;text-align:center;background:linear-gradient(180deg,#18151be8,#08090de8);border:1px solid #5e503e;border-top-color:#a98b56;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);box-shadow:0 8px 28px #000a,inset 0 1px #e4bf7431}.objective-plaque small,.objective-plaque strong{display:block}.objective-plaque small{font:600 .49rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#a9977b}.objective-plaque strong{margin-top:.18rem;font-size:.98rem;color:#efe6d9}.journal-button{justify-self:end;min-width:116px;padding:.42rem .62rem;background:linear-gradient(135deg,#2e2434d9,#100d13e8);border:1px solid #6e5d4b;border-left:3px solid var(--brass);text-align:left;cursor:pointer;box-shadow:0 6px 18px #000a}.journal-button span,.journal-button b{display:block}.journal-button span{font:600 .47rem var(--ui);letter-spacing:.15em;text-transform:uppercase;color:#a69991}.journal-button b{font-size:.83rem;color:#eee1d2}.narrative-subtitle{position:fixed;z-index:40;left:50%;bottom:2.5%;width:min(690px,72vw);transform:translateX(-50%);padding:.7rem 1rem .82rem;text-align:center;background:linear-gradient(90deg,transparent,#05070de8 14%,#05070de8 86%,transparent);text-shadow:0 2px 5px #000}.speaker{display:block;margin-bottom:.24rem;font:700 .5rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--brass-bright)}.narrative-subtitle p{margin:0;font-size:1.02rem;font-style:italic;line-height:1.45;color:#eee5dc}
+
+/* Choices and journal panels share the same brass/plum material language. */
+.decision-overlay,.reaction-card,.completion{position:fixed;z-index:60;left:28px;top:50%;transform:translateY(-50%);width:min(455px,40vw);padding:1.55rem 1.7rem;background:linear-gradient(145deg,#211925f5,#08090df7 72%);border:1px solid #655344;border-left:3px solid var(--brass);box-shadow:0 24px 70px #000d,inset 0 1px #e7c67d20;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);animation:panelIn .45s ease-out}.decision-copy small,.reaction-card small{font:700 .56rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--green)}.decision-copy h2,.reaction-card h2,.completion h2{margin:.22rem 0 .55rem;font-size:clamp(2rem,3.2vw,3.4rem);line-height:.94}.decision-copy p,.completion p{margin:.2rem 0 1rem;color:#bdb2b9;line-height:1.52}.decision-actions{display:flex;flex-direction:column;border-top:1px solid #51433c}.decision-actions button{display:grid;grid-template-columns:31px 1fr;padding:.72rem .22rem;background:none;border:0;border-bottom:1px solid #443740;text-align:left;cursor:pointer;transition:.18s}.decision-actions button:hover,.decision-actions button:focus-visible{padding-left:.58rem;background:#a47d3e18}.decision-actions i{grid-row:1/3;font:600 .55rem var(--ui);color:#817361}.decision-actions b{font-size:.92rem}.decision-actions span{font:600 .5rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#948891}.reaction-card blockquote{margin:.75rem 0 1rem;padding-left:.8rem;border-left:1px solid var(--green);color:#d7e7d8;font-style:italic}.reaction-card .primary,.completion .primary{float:right}.completion{display:block}.completion small{font:700 .55rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--green)}.completion h2{font-size:clamp(1.7rem,2.5vw,2.6rem)}.development-panel{position:fixed;z-index:80;right:18px;top:18px;bottom:18px;width:min(390px,calc(100vw - 36px));padding:2.2rem 2rem;background:linear-gradient(100deg,#181117f7,#251c22f8);border:1px solid #7d6447;border-left:7px solid #463327;box-shadow:0 20px 70px #000e,inset 0 0 0 2px #b7925320;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);animation:journalIn .35s ease-out}.development-panel:before{content:'';position:absolute;inset:8px;border:1px solid #a98a553d;pointer-events:none}.panel-close{position:absolute;z-index:2;right:16px;top:12px;background:none;border:0;font-size:1.8rem;color:#bfa986;cursor:pointer}.development-panel h2{margin:.3rem 0 1.6rem;font-size:2.55rem}.trait{display:grid;grid-template-columns:88px 1fr 28px;align-items:center;gap:.65rem;margin:.85rem 0;text-transform:capitalize}.trait span{font-size:.78rem}.trait i{height:3px;background:#493b3a}.trait i b{display:block;height:100%;background:linear-gradient(90deg,#537859,var(--green));box-shadow:0 0 9px #67cb9144}.trait em{font:600 .58rem var(--ui);color:#aa9d92}.development-panel p{position:relative;margin-top:2rem;padding-top:1.2rem;border-top:1px solid #5a4942;color:#b8ada5;font-style:italic;line-height:1.55}.touch-controls{display:none}
+
+@keyframes rainDrift{to{transform:translate(-10px,20px)}}@keyframes stormFlash{0%,8%,10%,49%,51%,100%{opacity:0}9%{opacity:.28}50%{opacity:.12}}@keyframes bloomPulse{50%{opacity:.72;transform:scale(1.04)}}@keyframes candleFlicker{50%{opacity:.73;transform:scale(.98)}}@keyframes fogMove{to{transform:translateX(4%) scaleX(1.08)}}@keyframes doctorWalk{to{margin-top:-5px;rotate:.6deg}}@keyframes coatSway{to{transform:skewX(-.7deg)}}@keyframes creatureBreath{50%{transform:translateY(-3px) scaleY(1.018)}}@keyframes creatureFirstBreath{0%,100%{transform:scaleY(.98)}44%{transform:translateY(-8px) scaleY(1.055)}}@keyframes guardedBreath{50%{transform:translateY(-4px) rotate(-.6deg)}}@keyframes uncertainReach{50%{transform:translate(7px,-5px) rotate(-1.2deg)}}@keyframes comfortSettle{50%{transform:translate(4px,-5px) rotate(-.4deg)}}@keyframes commandRecoil{0%{transform:translate(0)}14%{transform:translate(-12px,-7px) rotate(-1.4deg)}42%,100%{transform:translate(0) rotate(.4deg)}}@keyframes restraintStruggle{to{transform:translate(6px,-3px) rotate(.8deg)}}@keyframes exhaustedBreath{50%{transform:translateY(-2px) scaleY(1.01)}}@keyframes objectGlint{50%{opacity:.32;transform:translate(-50%,-50%) rotate(45deg) scale(.72)}}@keyframes glintHalo{50%{opacity:.12;transform:scale(1.45)}}@keyframes arcJitter{50%{transform:rotate(-16deg) scaleY(.76);opacity:.28}}@keyframes panelIn{from{opacity:0;transform:translate(-18px,-50%)}}@keyframes journalIn{from{opacity:0;transform:translateX(20px)}}
+
+/* Tablet and phone use a moving cinematic crop, never a shrunken room. */
+@media(max-width:760px){.title-screen-new{justify-content:flex-end}.title-art{background-position:36% center}.title-copy{width:100%;min-height:100vh;padding:11vh 7vw 6vh;background:linear-gradient(180deg,transparent 26%,#05060ac7 55%,#05060af7)}.title-copy h1{font-size:clamp(4.8rem,24vw,7rem)}.title-copy footer{margin-top:2.2rem}.world{left:50%;transform:translateX(var(--camera-offset));width:177.7778vh;height:100vh}.doctor-actor{width:8.4%;min-width:96px}.creature-actor{left:53%;top:52%;width:43%}.mission-hud{padding:10px 10px;grid-template-columns:auto 1fr auto;gap:7px}.brand-lockup span{display:none}.brand-lockup b{font-size:1.14rem}.objective-plaque{min-width:0;width:auto;padding:.4rem .56rem}.objective-plaque small{font-size:.42rem}.objective-plaque strong{font-size:.72rem;line-height:1.08}.journal-button{min-width:0;padding:.35rem .44rem}.journal-button span{display:none}.journal-button b{font-size:.68rem}.narrative-subtitle{left:14px;bottom:74px;width:calc(100% - 28px);transform:none;padding:.58rem .7rem;background:#05070de8;border-left:1px solid var(--brass)}.narrative-subtitle p{font-size:.9rem}.interact-prompt{bottom:124px;padding:.42rem .6rem}.interact-prompt strong{font-size:.65rem}.hotspot em{font-size:.48rem}.decision-overlay,.reaction-card,.completion{left:0;right:0;top:auto;bottom:0;width:100%;transform:none;padding:1rem 1.05rem 1.1rem;max-height:48vh;overflow:auto;border-left:0;border-top:2px solid var(--brass);clip-path:none;animation:mobilePanelIn .35s ease-out}.decision-copy h2,.reaction-card h2{font-size:1.72rem;margin:.12rem 0 .28rem}.decision-copy p{font-size:.88rem;margin:.1rem 0 .55rem}.decision-actions button{padding:.49rem .12rem}.reaction-card blockquote{margin:.45rem 0 .7rem}.completion h2{font-size:1.35rem}.completion p{font-size:.86rem}.phase-decision .narrative-subtitle,.phase-reaction .narrative-subtitle,.phase-complete .narrative-subtitle{display:none}.development-panel{inset:8px;width:auto;padding:1.7rem 1.4rem}.touch-controls{position:fixed;z-index:55;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(5,38px);gap:4px}.touch-controls button{height:38px;background:#0c0c11df;border:1px solid #6c5b48;color:#d8c7ad;box-shadow:inset 0 1px #d0a75d24}.phase-decision .touch-controls,.phase-reaction .touch-controls,.phase-complete .touch-controls{display:none}@keyframes mobilePanelIn{from{opacity:0;transform:translateY(18px)}}}
+@media(min-width:761px) and (max-width:1050px){.objective-plaque{min-width:350px}.brand-lockup span{display:none}.creature-actor{width:46%;left:51%}.doctor-actor{min-width:92px}.decision-overlay,.reaction-card,.completion{width:390px}}
+@media(pointer:coarse){.touch-controls{display:grid}.hotspot em{opacity:.76}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rain-layer{display:none}}
+
+/* Rendered validation corrections: actor separation and readable consequence panels. */
+.doctor-actor{z-index:30;width:9.5%;min-width:118px;max-width:170px;filter:drop-shadow(0 17px 15px #000f) drop-shadow(0 0 8px #92c8ff24)}
+.doctor-actor img{filter:saturate(.88) brightness(.96) contrast(1.08) drop-shadow(-8px -4px 9px #5ba9ff38) drop-shadow(8px -3px 8px #ffb55c2d)}
+.doctor-shadow{left:4%;right:1%;bottom:-1%;height:10%;background:#020305e0}
+.performance-reaching .creature-raster-base,.performance-comfort .creature-raster-base{opacity:0}
+.decision-overlay,.reaction-card,.completion{background:linear-gradient(145deg,#211925fc,#06070bfc 72%);box-shadow:0 24px 70px #000f,inset 0 1px #e7c67d2e}
+.decision-copy h2,.reaction-card h2,.completion h2{color:#fff8ef;text-shadow:0 2px 6px #000}
+.decision-copy p,.completion p{color:#d8cdd1}.decision-actions b{color:#fff4e7}.decision-actions span{color:#c6b9c2}.reaction-card blockquote{color:#edf8ee}
+@keyframes panelIn{from{transform:translate(-18px,-50%)}}
+
+@media(max-width:760px){
+  .doctor-actor{width:10%;min-width:112px;max-width:138px}
+  .decision-overlay,.reaction-card,.completion{background:linear-gradient(160deg,#211925ff,#05060aff 72%);box-shadow:0 -18px 50px #000f,inset 0 1px #e7c67d36}
+  @keyframes mobilePanelIn{from{transform:translateY(18px)}}
+}
+
+/* Evaluation pass 2: stage actors on the painted table/floor and keep portrait cameras composed. */
+@media(min-width:1051px){
+  .creature-actor{left:54%;top:46%;width:39.5%}
+  .doctor-actor{transform:translate(-50%,-55%)}
+  .doctor-actor.facing-left{transform:translate(-50%,-55%) scaleX(-1)}
+}
+.creature-raster-reaching{transform:translateX(-5%) scaleX(1.18);transform-origin:50% 65%}
+.restraint-strap{z-index:2;height:3.4%;border-radius:3px;box-shadow:0 3px 7px #000d,inset 0 1px #d0a77a55}
+.restraint-strap-chest{left:28%;top:41%;width:31%;transform:rotate(8deg)}
+.restraint-strap-wrist{left:68%;top:39%;width:13%;transform:rotate(18deg)}
+
+@media(max-width:1050px) and (orientation:portrait){
+  .world{left:50%;width:177.7778vh;height:100vh;transform:translateX(var(--camera-offset))}
+  .creature-actor{left:54%;top:46%;width:39.5%}
+  .doctor-actor{transform:translate(-50%,-58%)}
+  .doctor-actor.facing-left{transform:translate(-50%,-58%) scaleX(-1)}
+}
+
+@media(max-width:760px){
+  .interact-prompt{top:68px;bottom:auto}
+  .phase-decision .creature-actor,.phase-reaction .creature-actor,.phase-complete .creature-actor{left:54%;top:37%;width:38%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{margin-left:-3%;transform:translate(-50%,-145%)}
+  .phase-decision .doctor-actor.facing-left,.phase-reaction .doctor-actor.facing-left,.phase-complete .doctor-actor.facing-left{transform:translate(-50%,-145%) scaleX(-1)}
+}
+
+/* Evaluation pass 3: resolve painted depth planes and compose both actors in portrait performance shots. */
+.restraint-strap:before,.restraint-strap:after{content:'';position:absolute;top:50%;width:9px;height:145%;transform:translateY(-50%);border:1px solid #171310;background:linear-gradient(90deg,#6f624d,#c4a970 45%,#584a35);box-shadow:0 2px 4px #000c}
+.restraint-strap:before{left:-5px}.restraint-strap:after{right:-5px}
+.restraint-strap-chest{left:30%;top:42%;width:34%;transform:rotate(7deg)}
+.restraint-strap-wrist{left:67%;top:38%;width:12%;transform:rotate(14deg)}
+
+@media(min-width:1051px){
+  .creature-actor{left:56%;top:48%;width:35%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{left:45%!important;top:81%!important;margin-left:0}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .creature-actor{left:56%;top:48%;width:35%}
+  .decision-overlay,.reaction-card,.completion{left:0;right:0;top:auto;bottom:0;width:100%;max-height:35vh;transform:none;overflow:auto;padding:1.15rem 1.75rem 1.25rem;border-left:0;border-top:2px solid var(--brass);clip-path:none}
+  .phase-decision .creature-actor,.phase-reaction .creature-actor,.phase-complete .creature-actor{left:64%;top:36%;width:30%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{left:58%!important;top:58%!important;margin-left:0}
+}
+
+@media(max-width:760px){
+  .creature-actor{left:55%;top:47%;width:36%}
+  .phase-decision .creature-actor,.phase-reaction .creature-actor,.phase-complete .creature-actor{left:54%;top:35%;width:36%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{left:80%!important;top:76%!important;margin-left:0;transform:translate(-50%,-192%)}
+  .phase-decision .doctor-actor.facing-left,.phase-reaction .doctor-actor.facing-left,.phase-complete .doctor-actor.facing-left{transform:translate(-50%,-192%) scaleX(-1)}
+}
+
+/* Evaluation pass 4: reliable coarse-pointer controls and grounded portrait staging. */
+.scene-art,.rain-layer,.storm-flash,.chemical-bloom,.candle-bloom,.low-fog,.foreground-occlusion,.coil-energy{pointer-events:none}
+.restraint-strap{opacity:0!important}
+.performance-restrain .restraint-strap-wrist{opacity:.92!important;left:66%;top:15%;width:7%;height:7%;transform:rotate(-14deg);border-radius:50%;background:linear-gradient(180deg,#aa8358,#3b2920 48%,#8e6848)}
+.performance-restrain .restraint-strap-wrist:before{left:-3px;width:6px;height:125%}
+.performance-restrain .restraint-strap-wrist:after{right:-3px;width:6px;height:125%}
+
+@media(min-width:1051px){
+  .doctor-actor{width:11%;min-width:148px;max-width:190px}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .phase-decision .creature-actor,.phase-reaction .creature-actor,.phase-complete .creature-actor{left:64%;top:44%;width:30%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{left:58%!important;top:61%!important}
+}
+
+@media(max-width:760px){
+  .phase-decision .creature-actor,.phase-reaction .creature-actor,.phase-complete .creature-actor{left:52%;top:35%;width:31%}
+  .phase-decision .doctor-actor,.phase-reaction .doctor-actor,.phase-complete .doctor-actor{left:85%!important;top:76%!important}
+}
+
+@media(pointer:coarse){
+  .touch-controls{position:fixed;z-index:95;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:5px;pointer-events:auto;filter:drop-shadow(0 10px 20px #000d)}
+  .touch-controls button{display:grid;place-items:center;min-width:52px;min-height:52px;padding:0;background:linear-gradient(180deg,#211b20f2,#090a0ef5);border:1px solid #806b4f;color:#f0ddbb;font:700 .9rem var(--ui);box-shadow:inset 0 1px #e6c47c30;touch-action:manipulation}
+  .touch-controls button:nth-child(1){grid-column:2;grid-row:1}
+  .touch-controls button:nth-child(2){grid-column:1;grid-row:2}
+  .touch-controls button:nth-child(3){grid-column:2;grid-row:2;border-color:#c39b58;background:linear-gradient(180deg,#5b4228f2,#1d1712f5)}
+  .touch-controls button:nth-child(4){grid-column:3;grid-row:2}
+  .touch-controls button:nth-child(5){grid-column:2;grid-row:3}
+  .phase-decision .touch-controls,.phase-reaction .touch-controls,.phase-complete .touch-controls{display:none}
+  .interact-prompt{z-index:96}
+}
+
+@media(pointer:coarse) and (max-width:760px){
+  .touch-controls{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;right:10px;bottom:10px}
+  .touch-controls button{min-width:42px;min-height:42px}
+}
+
+/* Sequential opening — standing actors, authored beats, and restrained story UI. */
+.opening-game{--story-panel:#100d12f5;--story-border:#8c714d}.opening-world:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 72%,#77c5940f,transparent 23%),linear-gradient(90deg,#02040950,transparent 24% 79%,#02030865);z-index:10}.opening-creature{position:absolute;z-index:24;left:68%;top:87%;width:19%;aspect-ratio:2/3;margin:0;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 18px 15px #000e)}.opening-creature-body{position:absolute;inset:0;transform-origin:50% 94%;animation:openingBreath 5.4s ease-in-out infinite}.opening-creature-body img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:saturate(.77) brightness(.72) contrast(1.08) drop-shadow(-7px -4px 8px #64aaff32) drop-shadow(8px -2px 8px #e5a85c26);transition:filter .55s ease}.opening-creature-shadow{position:absolute;z-index:-1;left:8%;right:8%;bottom:-1%;height:5.5%;border-radius:50%;background:#010204e0;filter:blur(5px);transform:scaleX(1.2)}.opening-creature-rim{position:absolute;inset:2% 9%;background:radial-gradient(ellipse at 35% 46%,#6fa9ff20,transparent 42%),radial-gradient(ellipse at 68% 40%,#f2aa5b14,transparent 38%);filter:blur(18px);mix-blend-mode:screen}.opening-creature-blink{position:absolute;left:43%;top:8%;width:18%;height:4%;border-top:2px solid #10140fd4;opacity:0;animation:openingBlink 7.6s steps(1) infinite}.opening-creature.performance-attentive .opening-creature-body{animation:openingLook 4.6s ease-in-out infinite}.opening-creature.performance-uncertain .opening-creature-body{animation:openingUncertain 4.2s ease-in-out infinite}.opening-creature.performance-fear{width:22%;left:70%;top:88%}.opening-creature.performance-fear .opening-creature-body{animation:openingFear .48s ease-out both}.opening-creature.performance-fear .opening-creature-body img{filter:saturate(.68) brightness(.76) contrast(1.17) drop-shadow(-8px -4px 10px #6faaff38)}.opening-creature.performance-speaking{width:19.5%}.opening-creature.performance-speaking .opening-creature-body{animation:openingSpeak 3.8s ease-in-out infinite}.opening-creature.performance-calm .opening-creature-body{animation:openingCalm 6s ease-in-out infinite}.opening-creature.performance-hurt .opening-creature-body{animation:openingHurt 5s ease-in-out infinite}.opening-creature.performance-hurt .opening-creature-body img{filter:saturate(.6) brightness(.66) contrast(1.12)}.opening-doctor{z-index:28}.opening-stage-creation .opening-doctor{opacity:.42;filter:drop-shadow(0 17px 15px #000f) brightness(.58)}.opening-stage-doctor-introduction .opening-doctor{animation:doctorReveal 1.1s ease-out both}.opening-stage-transition .opening-creature,.opening-stage-transition .opening-doctor{filter:drop-shadow(0 18px 16px #000f) saturate(.72)}
+
+.story-marker{position:absolute;z-index:31;width:54px;height:54px;transform:translate(-50%,-50%);border:1px solid #d7b56b42;border-radius:50%;animation:storyMarker 2.8s ease-in-out infinite}.story-marker i{position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg);background:#e8c475;box-shadow:0 0 12px #f3cd76,0 0 30px #b88b42}.story-marker.near{border-color:#f2d28d9c;box-shadow:0 0 22px #c79b4b2b}.story-interact:not(.available){opacity:.62}.story-interact.available{border-color:#cfaa64;box-shadow:0 12px 35px #000d,0 0 20px #d6aa5530}
+
+.opening-accident-flash,.opening-glass{position:absolute;z-index:12;pointer-events:none;opacity:0}.opening-accident-flash{inset:0;background:radial-gradient(circle at 26% 48%,#e9f4ffdb,transparent 38%);mix-blend-mode:screen}.opening-glass{left:23%;top:59%;width:13%;height:21%;background:repeating-conic-gradient(from 12deg,#b9ddedcc 0 2deg,transparent 3deg 19deg);clip-path:polygon(50% 0,58% 38%,100% 29%,68% 54%,88% 100%,52% 66%,10% 88%,35% 52%,0 26%,43% 39%);filter:drop-shadow(0 0 6px #bcecff)}.opening-stage-accident .opening-accident-flash,.opening-stage-accident-response .opening-accident-flash{animation:accidentFlash 1.2s ease-out both}.opening-stage-accident .opening-glass,.opening-stage-accident-response .opening-glass{opacity:.72}.opening-stage-accident .storm-flash,.opening-stage-accident-response .storm-flash{opacity:.22;animation:none}.opening-stage-accident .chemical-bloom,.opening-stage-accident-response .chemical-bloom{opacity:.24}
+
+.opening-hud .objective-plaque small{color:var(--green)}.opening-hud .journal-button{min-width:130px}.opening-subtitle{max-width:760px}.opening-cinematic,.opening-choice-panel{position:fixed;z-index:70;left:32px;top:50%;width:min(455px,40vw);transform:translateY(-50%);padding:1.55rem 1.7rem;background:linear-gradient(145deg,#201824fa,#07080cfc 74%);border:1px solid #675548;border-left:3px solid var(--brass);box-shadow:0 26px 80px #000e,inset 0 1px #e8c77d24;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);animation:panelIn .45s ease-out}.opening-cinematic>small,.opening-choice-panel>small{font:700 .56rem var(--ui);letter-spacing:.21em;text-transform:uppercase;color:var(--green)}.opening-cinematic h1,.opening-cinematic h2,.opening-choice-panel h2{margin:.25rem 0 .65rem;color:#fff8ef;font-size:clamp(2.15rem,3.4vw,3.7rem);line-height:.94;text-shadow:0 2px 8px #000}.opening-cinematic p{margin:.2rem 0 1.15rem;color:#d3c8cc;line-height:1.58}.opening-cinematic .primary{float:right}.opening-choice-actions{display:flex;flex-direction:column;border-top:1px solid #51433c}.opening-choice-actions button{display:grid;grid-template-columns:32px 1fr;padding:.78rem .22rem;background:none;border:0;border-bottom:1px solid #443740;text-align:left;cursor:pointer;transition:.18s}.opening-choice-actions button:hover,.opening-choice-actions button:focus-visible{padding-left:.6rem;background:#a47d3e1b}.opening-choice-actions i{grid-row:1/3;font:600 .55rem var(--ui);color:#8d7d68}.opening-choice-actions b{color:#fff4e7;font-size:.94rem}.opening-choice-actions span{font:600 .5rem var(--ui);letter-spacing:.11em;text-transform:uppercase;color:#c0b4bb}.opening-creation{width:min(520px,43vw)}.opening-feeling h2{font-style:italic;font-size:clamp(1.8rem,2.7vw,3rem);line-height:1.08}.opening-transition{border-left-color:var(--green)}.opening-transition:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#5cc58b0b,transparent 42%)}.opening-record ol{position:relative;margin:1.2rem 0;padding:0;list-style:none}.opening-record li{margin:.8rem 0;padding:.2rem 0 .8rem 1.1rem;border-bottom:1px solid #5a494280;color:#c9bdba;font-size:.87rem;line-height:1.5}.opening-record li:before{content:'◆';position:absolute;left:0;color:var(--brass);font-size:.5rem;margin-top:.36rem}.opening-record .opening-disposition{color:#d6e8d8;border-top-color:#6ba68175}
+
+@keyframes openingBreath{0%,100%{transform:scaleY(1)}50%{transform:translateY(-3px) scaleY(1.012)}}@keyframes openingBlink{0%,45%,47%,100%{opacity:0}46%{opacity:.85}}@keyframes openingLook{0%,100%{transform:rotate(0)}50%{transform:rotate(calc(var(--opening-gaze) * 1deg)) translateY(-2px)}}@keyframes openingUncertain{50%{transform:translateX(-3px) rotate(-.5deg)}}@keyframes openingFear{from{transform:translateX(-8px) rotate(-1.6deg)}to{transform:translateX(4px) rotate(.4deg)}}@keyframes openingSpeak{50%{transform:translateY(-2px) rotate(-.35deg) scaleY(1.007)}}@keyframes openingCalm{50%{transform:translateY(-2px) scaleY(1.008)}}@keyframes openingHurt{50%{transform:translateX(3px) rotate(.5deg)}}@keyframes doctorReveal{from{opacity:.25;filter:brightness(.45) drop-shadow(0 17px 15px #000f)}to{opacity:1}}@keyframes storyMarker{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.16)}}@keyframes accidentFlash{0%{opacity:.85}18%{opacity:.1}29%{opacity:.48}45%,100%{opacity:0}}
+
+@media(min-width:1051px){.opening-creature{width:20%;left:68%;top:88%}.opening-creature.performance-fear{width:22%;left:70%}.opening-doctor{width:17%;min-width:220px;max-width:280px;transform:translate(-50%,-84%)}.opening-doctor.facing-left{transform:translate(-50%,-84%) scaleX(-1)}}
+@media(min-width:761px) and (max-width:1050px){.opening-creature{left:67%;top:87%;width:20%}.opening-creature.performance-fear{left:69%;width:23%}.opening-cinematic,.opening-choice-panel{width:min(400px,46vw)}.opening-doctor{width:16%;min-width:205px;max-width:270px;transform:translate(-50%,-82%)}.opening-doctor.facing-left{transform:translate(-50%,-82%) scaleX(-1)}}
+@media(max-width:760px){.opening-creature{left:67%;top:87%;width:19.5%}.opening-creature.performance-fear{left:69%;top:87%;width:22%}.opening-doctor{width:15%;min-width:190px;max-width:250px;transform:translate(-50%,-84%)}.opening-doctor.facing-left{transform:translate(-50%,-84%) scaleX(-1)}.opening-cinematic,.opening-choice-panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:50dvh;overflow:auto;transform:none;padding:1rem 1.05rem 1.12rem;border-left:0;border-top:2px solid var(--brass);clip-path:none;animation:mobilePanelIn .35s ease-out}.opening-cinematic h1,.opening-cinematic h2,.opening-choice-panel h2{font-size:1.75rem;margin:.15rem 0 .38rem}.opening-cinematic p{font-size:.88rem;line-height:1.45;margin-bottom:.7rem}.opening-choice-actions button{padding:.52rem .12rem}.opening-choice-actions b{font-size:.86rem}.opening-stage-creation .opening-subtitle,.opening-stage-doctor-introduction .opening-subtitle,.opening-stage-first-contact-choice .opening-subtitle,.opening-stage-accident .opening-subtitle,.opening-stage-accident-response .opening-subtitle,.opening-stage-first-feeling .opening-subtitle,.opening-stage-feeling-response .opening-subtitle,.opening-stage-relationship .opening-subtitle,.opening-stage-transition .opening-subtitle{display:none}.opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{top:49%;left:63%;width:17%}.opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{width:20%;left:65%}.opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{top:44%!important;left:48%!important}.opening-hud .journal-button{min-width:0}.opening-record{max-height:calc(100dvh - 16px)}.opening-touch{z-index:96}.opening-stage-creation .opening-touch,.opening-stage-doctor-introduction .opening-touch,.opening-stage-first-contact-choice .opening-touch,.opening-stage-accident .opening-touch,.opening-stage-accident-response .opening-touch,.opening-stage-first-feeling .opening-touch,.opening-stage-feeling-response .opening-touch,.opening-stage-relationship .opening-touch,.opening-stage-transition .opening-touch{display:none!important}}
+
+.opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:49%!important}
+
+/* Opening refinement — authored blocking, one shared floor, and the field-ledger menu. */
+.opening-game{--opening-creature-x:53%;--opening-floor-y:86%}
+.opening-world:before{content:'';position:absolute;z-index:23;left:40%;top:calc(var(--opening-floor-y) - 1.2%);width:39%;height:3.5%;border-radius:50%;background:radial-gradient(ellipse,#020305b8 0,transparent 70%);filter:blur(7px);pointer-events:none}
+.opening-creature{left:var(--opening-creature-x);top:var(--opening-floor-y);width:20.5%;filter:drop-shadow(0 19px 16px #000f) drop-shadow(-6px -3px 8px #68a9ff22) drop-shadow(7px -2px 7px #e0a15b1c)}
+.opening-creature.performance-fear{left:var(--opening-creature-x);top:var(--opening-floor-y);width:22%}
+.opening-creature.performance-speaking{width:20%}
+.opening-creature-body img{transform-origin:50% 82%;transition:transform .45s ease,filter .55s ease}
+.opening-creature.is-mirrored .opening-creature-body img{transform:scaleX(-1)}
+.opening-creature.looking-right .opening-creature-rim{background:radial-gradient(ellipse at 62% 40%,#f2aa5b17,transparent 38%),radial-gradient(ellipse at 32% 48%,#6fa9ff1d,transparent 42%)}
+.opening-creature.looking-left .opening-creature-rim{transform:scaleX(-1)}
+.opening-doctor{width:18.5%;min-width:238px;max-width:310px;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:drop-shadow(0 19px 16px #000f) drop-shadow(-7px -4px 9px #5ba9ff30) drop-shadow(7px -3px 8px #ffb55c24)}
+.opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+.opening-doctor .doctor-shadow{left:8%;right:5%;bottom:0;height:6%;background:#010204e0;filter:blur(5px)}
+.opening-hud-tools{justify-self:end;display:flex;align-items:stretch;gap:7px;pointer-events:auto}
+.opening-hud-tools .journal-button{justify-self:auto}
+.opening-menu-trigger{position:relative;display:grid;grid-template-columns:19px auto;grid-template-rows:auto auto;align-items:center;min-width:98px;padding:.38rem .55rem .36rem;background:linear-gradient(145deg,#2a2028f5,#0a090df2 68%);border:1px solid #765f42;border-right:3px solid var(--brass);box-shadow:0 7px 22px #000b,inset 0 1px #e8c87c24;cursor:pointer;text-align:left;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.opening-menu-trigger i{grid-row:1/3;width:12px;height:12px;border:1px solid #d0ae6e;transform:rotate(45deg);box-shadow:inset 0 0 0 3px #171217,0 0 9px #bf965040}
+.opening-menu-trigger span{font:700 .56rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#f1dfc2}
+.opening-menu-trigger kbd{font:600 .45rem var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#92877d;background:none;border:0}
+.opening-menu-trigger:hover{border-color:#c4a064;background:linear-gradient(145deg,#382b32f5,#0b0a0ef5 68%)}
+.opening-menu-layer{position:fixed;z-index:120;inset:0;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));isolation:isolate}
+.opening-menu-scrim{position:absolute;z-index:-1;inset:0;width:100%;height:100%;padding:0;border:0;background:radial-gradient(ellipse at 50% 42%,#1d1720a8,#020307f2 72%);backdrop-filter:blur(5px);cursor:default}
+.opening-menu{position:relative;width:min(480px,calc(100vw - 36px));max-height:calc(100dvh - 36px);overflow:auto;padding:2rem 2.1rem 1.4rem;background:linear-gradient(145deg,#241a22fd,#08090dfd 69%);border:1px solid #7d6546;border-left:5px solid #a3824c;box-shadow:0 34px 110px #000,inset 0 0 0 1px #e4bd7220;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));animation:menuLedgerIn .28s ease-out}
+.opening-menu:before{content:'';position:absolute;inset:8px;border:1px solid #b9945540;pointer-events:none}
+.opening-menu-seal{position:absolute;right:2rem;top:1.65rem;width:42px;height:42px;display:grid;place-items:center;border:1px solid #b8965c;transform:rotate(45deg);font:700 1.05rem var(--display);color:#d6b675;background:#171016;box-shadow:inset 0 0 0 4px #2b1e23,0 0 22px #d2a85b21}
+.opening-menu-seal::first-letter{transform:rotate(-45deg)}
+.opening-menu>small{font:700 .55rem var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+.opening-menu h2{max-width:78%;margin:.35rem 0 .65rem;font-size:clamp(2rem,5vw,3.2rem);line-height:.96;color:#fff8ef}
+.opening-menu>p{max-width:39rem;margin:0 0 1rem;color:#bfb3b6;font-size:.9rem;line-height:1.55}
+.opening-menu nav{position:relative;display:flex;flex-direction:column;border-top:1px solid #5b493e}
+.opening-menu nav button{display:grid;grid-template-columns:32px 1fr;gap:0;padding:.72rem .2rem;background:none;border:0;border-bottom:1px solid #493943;text-align:left;cursor:pointer;transition:padding .18s,background .18s}
+.opening-menu nav button:hover,.opening-menu nav button:focus-visible{padding-left:.7rem;background:#b4874017}
+.opening-menu nav span{grid-row:1/3;font:600 .5rem var(--ui);letter-spacing:.12em;color:#827461}
+.opening-menu nav b{font-size:.98rem;color:#f4e9dc}
+.opening-menu nav em{font:600 .48rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#9b8d90}
+.opening-menu nav .opening-menu-primary b{color:#d8efdd}
+.opening-menu footer{margin-top:1rem;text-align:right;font:600 .5rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#8e827b}
+.opening-menu footer kbd{margin-right:.35rem;padding:.15rem .32rem;border:1px solid #685846;background:#0b0a0d;color:#d8c4a3}
+.opening-game.is-paused .opening-world,.opening-game.is-paused .opening-subtitle,.opening-game.is-paused .opening-cinematic,.opening-game.is-paused .opening-choice-panel,.opening-game.is-paused .story-interact{filter:saturate(.55) brightness(.55)}
+.panel-right .opening-cinematic,.panel-right .opening-choice-panel{left:auto;right:32px;border-left:1px solid #675548;border-right:3px solid var(--brass);clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px)}
+
+@keyframes menuLedgerIn{from{opacity:0;transform:translateY(12px) scale(.985)}}
+
+@media(min-width:1051px){
+  .opening-creature{left:var(--opening-creature-x);top:var(--opening-floor-y);width:20.5%}
+  .opening-creature.performance-fear{left:var(--opening-creature-x);width:22%}
+  .opening-doctor{width:18.5%;min-width:238px;max-width:310px;transform:translate(-50%,-100%)}
+  .opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:68%!important}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:35%!important}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-cinematic,.opening-choice-panel,.panel-right .opening-cinematic,.panel-right .opening-choice-panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:32dvh;overflow:auto;transform:none;padding:1.15rem 1.6rem 1.3rem;border-left:0;border-right:0;border-top:2px solid var(--brass);clip-path:none;animation:mobilePanelIn .35s ease-out}
+  .opening-cinematic h1,.opening-cinematic h2,.opening-choice-panel h2{font-size:2.15rem}
+  .opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{left:var(--opening-creature-x);top:65%;width:18%}
+  .opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{left:var(--opening-creature-x);top:65%;width:20%}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{top:65%!important;width:15.5%;min-width:225px;max-width:305px;transform:translate(-50%,-100%)}
+  .opening-stage-creation .opening-doctor.facing-left,.opening-stage-doctor-introduction .opening-doctor.facing-left,.opening-stage-first-contact-choice .opening-doctor.facing-left,.opening-stage-accident .opening-doctor.facing-left,.opening-stage-accident-response .opening-doctor.facing-left,.opening-stage-first-feeling .opening-doctor.facing-left,.opening-stage-feeling-response .opening-doctor.facing-left,.opening-stage-relationship .opening-doctor.facing-left,.opening-stage-transition .opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:66%!important}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:37%!important}
+  .opening-hud{padding:14px}
+  .opening-stage-creation .opening-subtitle,.opening-stage-doctor-introduction .opening-subtitle,.opening-stage-first-contact-choice .opening-subtitle,.opening-stage-accident .opening-subtitle,.opening-stage-accident-response .opening-subtitle,.opening-stage-first-feeling .opening-subtitle,.opening-stage-feeling-response .opening-subtitle,.opening-stage-relationship .opening-subtitle,.opening-stage-transition .opening-subtitle{display:none}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-hud{grid-template-columns:auto 1fr auto;padding:8px;gap:5px}
+  .opening-hud-tools{gap:4px}
+  .opening-hud .journal-button{display:none}
+  .opening-menu-trigger{min-width:44px;width:44px;padding:.32rem;grid-template-columns:1fr;place-items:center;clip-path:polygon(7px 0,100% 0,100% 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+  .opening-menu-trigger i{grid-row:auto;grid-column:auto;width:11px;height:11px}
+  .opening-menu-trigger span,.opening-menu-trigger kbd{display:none}
+  .opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{left:var(--opening-creature-x);top:48%;width:16.5%}
+  .opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{left:var(--opening-creature-x);top:48%;width:16%}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{top:48%!important;width:12%;min-width:180px;max-width:220px;transform:translate(-50%,-100%)}
+  .opening-stage-creation .opening-doctor.facing-left,.opening-stage-doctor-introduction .opening-doctor.facing-left,.opening-stage-first-contact-choice .opening-doctor.facing-left,.opening-stage-accident .opening-doctor.facing-left,.opening-stage-accident-response .opening-doctor.facing-left,.opening-stage-first-feeling .opening-doctor.facing-left,.opening-stage-feeling-response .opening-doctor.facing-left,.opening-stage-relationship .opening-doctor.facing-left,.opening-stage-transition .opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:61%!important}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:42%!important}
+  .opening-cinematic,.opening-choice-panel,.panel-right .opening-cinematic,.panel-right .opening-choice-panel{max-height:48dvh}
+  .panel-right .opening-cinematic,.panel-right .opening-choice-panel{left:0!important;right:auto!important;width:100vw!important}
+  .opening-menu{padding:1.6rem 1.25rem 1rem}
+  .opening-menu-seal{right:1.35rem;top:1.35rem;width:34px;height:34px}
+  .opening-menu h2{font-size:2rem}
+  .opening-menu>p{font-size:.82rem}
+  .opening-menu nav button{padding:.58rem .15rem}
+  .opening-menu nav em{font-size:.43rem}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-hud{padding:6px 9px;grid-template-columns:auto minmax(180px,1fr) auto;gap:7px}
+  .opening-hud .brand-lockup span,.opening-hud .journal-button{display:none}
+  .opening-hud .objective-plaque{justify-self:center;width:min(330px,49vw);padding:.32rem .55rem}
+  .opening-hud .objective-plaque strong{font-size:.68rem}
+  .opening-menu-trigger{min-width:44px;width:44px;padding:.28rem;grid-template-columns:1fr;place-items:center}
+  .opening-menu-trigger i{grid-row:auto;width:10px;height:10px}.opening-menu-trigger span,.opening-menu-trigger kbd{display:none}
+  .opening-cinematic,.opening-choice-panel{left:10px;right:auto;top:58px;bottom:auto;width:45vw;max-height:calc(100dvh - 66px);overflow:auto;transform:none;padding:.72rem .85rem;border:1px solid #675548;border-left:3px solid var(--brass);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+  .panel-right .opening-cinematic,.panel-right .opening-choice-panel{left:auto;right:10px;top:58px;bottom:auto;width:45vw;max-height:calc(100dvh - 66px);border:1px solid #675548;border-right:3px solid var(--brass);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+  .opening-cinematic h1,.opening-cinematic h2,.opening-choice-panel h2{font-size:1.35rem;margin:.1rem 0 .25rem}.opening-cinematic p{font-size:.72rem;line-height:1.35;margin-bottom:.4rem}.opening-cinematic .primary{padding:.45rem .62rem;font-size:.72rem}.opening-choice-actions button{padding:.35rem .1rem}.opening-choice-actions b{font-size:.74rem}.opening-choice-actions span{font-size:.4rem}
+  .panel-left .opening-stage-creation .opening-creature,.panel-left .opening-stage-doctor-introduction .opening-creature{left:58%}
+  .opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{left:58%;top:92%;width:19%}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:80%!important;top:92%!important;width:18%;min-width:120px;max-width:165px;transform:translate(-50%,-100%)}
+  .opening-stage-creation .opening-doctor.facing-left,.opening-stage-doctor-introduction .opening-doctor.facing-left,.opening-stage-first-contact-choice .opening-doctor.facing-left,.opening-stage-first-feeling .opening-doctor.facing-left,.opening-stage-feeling-response .opening-doctor.facing-left,.opening-stage-relationship .opening-doctor.facing-left,.opening-stage-transition .opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+  .opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{left:43%;top:92%;width:22%}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:23%!important;top:92%!important;width:18%;min-width:120px;max-width:165px;transform:translate(-50%,-100%)}
+  .opening-stage-accident .opening-doctor.facing-left,.opening-stage-accident-response .opening-doctor.facing-left{transform:translate(-50%,-100%) scaleX(-1)}
+  .opening-subtitle{left:10px;bottom:8px;width:48vw;transform:none;padding:.42rem .55rem}.opening-subtitle p{font-size:.72rem}
+  .opening-touch{right:8px!important;bottom:6px!important;transform:scale(.82);transform-origin:bottom right}
+  .story-interact{top:58px;bottom:auto;left:50%;transform:translateX(-50%)}
+  .opening-menu{width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 20px);padding:.9rem 1.2rem .7rem}
+  .opening-menu-seal{top:.85rem;right:1.2rem;width:30px;height:30px}.opening-menu h2{font-size:1.65rem;margin:.2rem 0 .3rem}.opening-menu>p{font-size:.72rem;line-height:1.35;margin-bottom:.45rem}.opening-menu nav button{padding:.32rem .1rem}.opening-menu nav b{font-size:.78rem}.opening-menu nav em{font-size:.4rem}.opening-menu footer{margin-top:.45rem}
+}
+
+/* Phase 2 · Experiment I — a diegetic acoustic console inside the existing laboratory. */
+.opening-transition-actions{position:relative;display:flex;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}.opening-transition-actions .primary,.opening-transition-actions .secondary{float:none}
+.sound-experiment{--sound-glow:#68c99a;--sound-warm:#d6ae62}.sound-world:after{content:'';position:absolute;z-index:11;inset:0;pointer-events:none;background:radial-gradient(ellipse at 27% 58%,#66d09e1e,transparent 25%),radial-gradient(ellipse at 53% 68%,#d8ac5a13,transparent 26%),linear-gradient(90deg,#0204098f,transparent 14% 82%,#02030875)}
+.sound-experiment .scene-art{filter:saturate(.8) brightness(.62) contrast(1.13)}.sound-experiment .chemical-bloom{left:-4%;width:48%;opacity:.82}.sound-experiment .candle-bloom{right:18%;opacity:.65}
+.sound-practical{position:absolute;z-index:12;left:8%;top:17%;width:32%;height:68%;pointer-events:none;background:radial-gradient(ellipse at 48% 55%,#5ce39e27,transparent 47%),radial-gradient(circle at 70% 38%,#ffc7751b,transparent 26%);filter:blur(9px);mix-blend-mode:screen;transition:.4s}.sound-is-cycling .sound-practical{background:radial-gradient(ellipse at 48% 55%,#8affc365,transparent 48%),radial-gradient(circle at 70% 38%,#ffe09d49,transparent 29%);filter:blur(4px)}
+.sound-wave-field{position:absolute;z-index:20;left:29%;top:35%;width:43%;height:38%;pointer-events:none;opacity:0;overflow:visible}.sound-wave-field i{position:absolute;left:0;top:50%;width:32px;height:58px;border:1px solid #a8f2c6;border-left:0;border-radius:0 50% 50% 0;transform:translateY(-50%);box-shadow:0 0 10px #77d7a866}.sound-wave-field i:nth-child(2){width:72px;height:108px}.sound-wave-field i:nth-child(3){width:122px;height:164px}.sound-wave-field i:nth-child(4){width:180px;height:220px}.sound-is-cycling .sound-wave-field{opacity:.72}.sound-is-cycling .sound-wave-field i{animation:soundWaveOut 1.05s ease-out both}.sound-is-cycling .sound-wave-field i:nth-child(2){animation-delay:.08s}.sound-is-cycling .sound-wave-field i:nth-child(3){animation-delay:.16s}.sound-is-cycling .sound-wave-field i:nth-child(4){animation-delay:.24s}
+.experiment-console{position:absolute;z-index:25;left:7%;top:15%;width:29%;height:68%;min-width:355px;min-height:500px;padding:5.5% 6% 4%;color:#e9dfd0;filter:drop-shadow(0 28px 24px #000d);isolation:isolate}.console-cabinet{position:absolute;z-index:-2;inset:0;background:linear-gradient(112deg,#15171a 0 8%,#302b27 9% 12%,#121518 13% 70%,#27231f 71% 76%,#090b0e 77%),repeating-linear-gradient(90deg,#181a1c 0 8px,#0d1012 9px 15px);border:2px solid #584a38;clip-path:polygon(5% 0,95% 0,100% 7%,98% 94%,92% 100%,8% 100%,2% 94%,0 7%);box-shadow:inset 0 0 0 5px #0b0d10,inset 0 0 0 7px #79614155,inset 18px 0 30px #000b,inset -16px 0 24px #0009}.console-cabinet:before,.console-cabinet:after{content:'';position:absolute;left:7%;right:7%;height:2px;background:linear-gradient(90deg,#4b3825,#c39c5e,#473421);box-shadow:0 2px 0 #000}.console-cabinet:before{top:19%}.console-cabinet:after{bottom:18%}.console-cabinet>i{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dec382,#5e4728 55%,#17120d);box-shadow:0 1px 2px #000}.console-cabinet>i:nth-child(1){left:5%;top:5%}.console-cabinet>i:nth-child(2){right:5%;top:5%}.console-cabinet>i:nth-child(3){left:5%;bottom:5%}.console-cabinet>span{position:absolute;right:5%;bottom:5%;width:9px;height:9px;border-radius:50%;background:#6f5129}
+.console-nameplate{position:absolute;left:9%;right:9%;top:4%;height:12%;padding:.55rem .75rem;text-align:center;background:linear-gradient(180deg,#6f5837,#3f2e1d);border:1px solid #c39c5f;box-shadow:inset 0 0 0 2px #21170f,0 3px 8px #000c}.console-nameplate small,.console-nameplate strong{display:block}.console-nameplate small{font:600 .45rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#d2ba91}.console-nameplate strong{margin-top:.18rem;font-size:clamp(.78rem,1.05vw,1.05rem);letter-spacing:.045em;color:#fff0cf;text-shadow:0 1px #000}
+.console-galvanometer{position:absolute;left:11%;top:21%;width:34%;height:22%;overflow:hidden;border:2px solid #6e583a;border-radius:50% 50% 7% 7%;background:radial-gradient(ellipse at 50% 95%,#c7b995 0 52%,#8b8067 53% 58%,#151618 59%);box-shadow:inset 0 0 18px #000b,0 3px 8px #000b}.console-galvanometer:before{content:'';position:absolute;left:10%;right:10%;bottom:12%;height:40%;border-top:1px solid #473f31;border-radius:50%}.console-galvanometer i{position:absolute;bottom:7%;font:600 .36rem var(--ui);font-style:normal;color:#312b23}.console-galvanometer i:nth-of-type(1){left:9%}.console-galvanometer i:nth-of-type(2){left:50%;transform:translateX(-50%);letter-spacing:.1em}.console-galvanometer i:nth-of-type(3){right:9%}.console-needle{position:absolute;z-index:2;left:50%;bottom:8%;width:1px;height:64%;background:#682824;transform:rotate(-39deg);transform-origin:50% 100%;box-shadow:0 0 2px #fff;transition:transform .35s ease}.is-charged .console-needle{transform:rotate(-5deg)}.is-cycling .console-needle{animation:needleSurge .22s ease-in-out infinite alternate}
+.console-tubes{position:absolute;right:10%;top:21%;width:36%;height:22%;display:flex;align-items:flex-end;justify-content:space-around;padding:.2rem .35rem;border:1px solid #4e4437;background:#06090ba8;box-shadow:inset 0 0 15px #000}.console-tubes i{position:relative;width:21%;height:78%;border:1px solid #a78d67;border-radius:50% 50% 7px 7px;background:linear-gradient(90deg,#101416,#41645199 55%,#101416);box-shadow:inset 2px 0 5px #d3ffe22b,0 0 8px #5adc9340}.console-tubes i:after{content:'';position:absolute;left:-3px;right:-3px;bottom:-4px;height:5px;background:#755b38;border:1px solid #b28b4e}.console-tubes i:nth-child(2){height:94%}.is-cycling .console-tubes i{animation:tubePulse .32s ease-in-out infinite alternate}.is-cycling .console-tubes i:nth-child(2){animation-delay:.1s}.is-cycling .console-tubes i:nth-child(3){animation-delay:.2s}
+.experiment-console fieldset{margin:0;padding:0;border:0;min-width:0}.experiment-console fieldset:disabled{opacity:.52}.experiment-console legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.console-stimuli{position:absolute;left:9%;right:9%;top:47%;height:19%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.console-stimuli button{min-width:0;padding:.38rem .15rem .3rem;background:linear-gradient(180deg,#3a3025,#171718 72%);border:1px solid #695439;border-bottom:3px solid #0a0b0d;box-shadow:inset 0 1px #c29b5a4d,0 3px 5px #000b;cursor:pointer}.console-stimuli button:hover:not(:disabled),.console-stimuli button:focus-visible,.console-stimuli button.is-selected{border-color:#d2ad6c;background:linear-gradient(180deg,#73552f,#26201a 72%);box-shadow:inset 0 1px #ffe2a07a,0 0 12px #d3a95c42}.console-stimuli i,.console-stimuli b,.console-stimuli span{display:block}.console-stimuli i{width:25px;height:25px;margin:0 auto .2rem;display:grid;place-items:center;border:1px solid #9d7d4b;border-radius:50%;font:600 .46rem var(--ui);font-style:normal;color:#e7c37e}.console-stimuli b{font-size:.72rem}.console-stimuli span{margin-top:.1rem;font:600 .38rem var(--ui);letter-spacing:.07em;text-transform:uppercase;color:#948a7d}
+.console-lever{position:absolute;left:9%;top:69%;width:49%;height:13%;display:grid;grid-template-columns:42% 1fr 1fr;gap:3px;padding-left:0!important}.console-lever button{height:100%;padding:.15rem;background:#161719;border:1px solid #5d4b37;color:#b9ad9b;font:700 .49rem var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.console-lever button:first-of-type{grid-column:2}.console-lever button.is-selected{border-color:#caa15d;color:#ffe1a0;background:#3d2e1c}.lever-track{position:absolute;left:0;top:0;width:38%;height:100%;border:1px solid #69543a;background:#090b0d;box-shadow:inset 0 0 9px #000}.lever-track:before{content:'LOW  ·  STRONG';position:absolute;left:4px;right:4px;bottom:3px;text-align:center;font:600 .3rem var(--ui);letter-spacing:.06em;color:#807260}.lever-track i{position:absolute;left:48%;bottom:22%;width:7px;height:68%;background:linear-gradient(90deg,#4c3924,#d0aa66 48%,#4b3823);border-radius:4px;transform-origin:50% 100%;transform:rotate(0);transition:.25s}.lever-track span{position:absolute;left:calc(48% - 5px);bottom:16%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b86f,#5a4126 65%,#1d160f)}.lever-low i{transform:rotate(-28deg)}.lever-strong i{transform:rotate(28deg)}
+.console-actions{position:absolute;right:9%;top:69%;width:30%;height:13%;display:grid;grid-template-columns:1fr 1fr;gap:4px}.console-actions button{min-width:0;cursor:pointer}.console-actions button:disabled{cursor:not-allowed;filter:saturate(.25) brightness(.55)}.console-reset{padding:.25rem;background:#171719;border:1px solid #67533a;color:#d2c6b5;font:700 .4rem var(--ui);letter-spacing:.06em;text-transform:uppercase}.console-reset i{display:block;width:22px;height:22px;margin:0 auto .2rem;border:3px double #a68550;border-radius:50%;position:relative}.console-reset i:after{content:'';position:absolute;left:7px;top:-4px;width:3px;height:13px;background:#c2a064}.apparatus-is-resetting .console-reset i{animation:resetWheel .25s linear infinite}
+.console-trigger{padding:.18rem;background:linear-gradient(180deg,#43231f,#1a1010);border:1px solid #8d5246;border-bottom:4px solid #120809;box-shadow:inset 0 1px #ee9a7a3d;color:#f3d8ca}.console-trigger i{display:block;width:24px;height:15px;margin:0 auto .18rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ce6c55,#611e1c 60%,#210b0a);box-shadow:0 2px 0 #170707}.console-trigger b,.console-trigger span{display:block}.console-trigger b{font:800 .48rem var(--ui);letter-spacing:.08em;text-transform:uppercase}.console-trigger span{font:600 .34rem var(--ui);text-transform:uppercase;color:#b69e92}.is-cycling .console-trigger i{transform:translateY(3px);box-shadow:none}
+.console-status{position:absolute;left:9%;right:9%;bottom:5%;height:9%;display:flex;align-items:center;gap:.48rem;padding:.32rem .5rem;background:#06090ad9;border:1px solid #4d4436;box-shadow:inset 0 0 10px #000}.console-status i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#584f38;box-shadow:0 0 0 2px #171511}.is-charged .console-status i{background:#67c18e;box-shadow:0 0 8px #64da98}.is-cycling .console-status i{background:#ecbb66;animation:statusBlink .22s steps(1) infinite}.console-status span{font:600 .42rem var(--ui);line-height:1.25;letter-spacing:.09em;text-transform:uppercase;color:#aca193}
+.sound-experiment.panel-right .experiment-stage-panel,.sound-experiment.panel-right .experiment-treatment{left:auto;right:32px}.experiment-stage-panel{width:min(480px,39vw)}.experiment-stage-panel h2{font-size:clamp(1.85rem,2.8vw,3.1rem)}.participation-reading{margin:.9rem 0 1.15rem;padding:.7rem .8rem;border:1px solid #6d5a43;border-left:3px solid var(--green);background:#07100bd9}.participation-reading small,.participation-reading strong,.participation-reading span{display:block}.participation-reading small{font:600 .45rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#92a595}.participation-reading strong{margin:.2rem 0;color:#ecf2e9}.participation-reading span{font-size:.77rem;color:#bdb6b0}.reading-refuse-proximity{border-left-color:#aa6659}.experiment-fact{display:flex;gap:.5rem;margin:.9rem 0 1.1rem}.experiment-fact div{flex:1;padding:.5rem .58rem;border-top:1px solid #69583f;border-bottom:1px solid #3b3129;background:#0b0b0e}.experiment-fact dt{font:600 .42rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:#8f8272}.experiment-fact dd{margin:.2rem 0 0;text-transform:capitalize;color:#eee2d1;font-size:.78rem}.experiment-treatment{width:min(470px,39vw)}
+.experiment-temperament{left:auto;right:26px;bottom:92px}.experiment-trace{left:auto;right:28px;bottom:94px;width:min(390px,34vw);border-left-color:#6ac08c}.sound-stage-anticipation-retest .experiment-temperament{left:28px;right:auto}.experiment-record .record-summary{margin-top:.7rem}.experiment-record li b{color:#e7c47e}
+.experiment-creature{top:87%;transition:left .65s cubic-bezier(.2,.8,.2,1),filter .4s;z-index:24}.experiment-doctor{z-index:28}.experiment-creature.performance-cooperative-approach .opening-creature-body{animation:experimentApproach 3.8s ease-in-out infinite}.experiment-creature.performance-hesitant-observation .opening-creature-body{animation:openingUncertain 4.2s ease-in-out infinite}.experiment-creature.performance-distant-refusal .opening-creature-body{animation:openingHurt 4.7s ease-in-out infinite;filter:saturate(.72)}.experiment-creature.performance-sound-orientation .opening-creature-body{animation:experimentOrient 2.4s ease-in-out infinite}.experiment-creature.performance-alert-startle{width:22%}.experiment-creature.performance-alert-startle .opening-creature-body{animation:experimentStartle .72s cubic-bezier(.15,.84,.2,1) both}.experiment-creature.performance-curious-listening .opening-creature-body{animation:experimentListen 3.4s ease-in-out infinite}.experiment-creature.performance-galvanic-unease{width:22%}.experiment-creature.performance-galvanic-unease .opening-creature-body{animation:experimentUnease .46s ease-in-out infinite alternate}.experiment-creature.performance-anticipation-watch .opening-creature-body{animation:experimentWatch 3s ease-in-out infinite}.experiment-creature.performance-brace .opening-creature-body{animation:experimentBrace 1.8s ease-in-out infinite}.experiment-creature.performance-pre-emptive-retreat .opening-creature-body{animation:experimentRetreat .9s ease-out both}.sound-is-cycling .experiment-doctor img{filter:saturate(.7) brightness(.88) contrast(1.14) drop-shadow(-8px -4px 12px #76dba45c)}
+@keyframes soundWaveOut{0%{opacity:0;transform:translate(-12px,-50%) scale(.55)}30%{opacity:.92}100%{opacity:0;transform:translate(55px,-50%) scale(1.35)}}@keyframes needleSurge{from{transform:rotate(-36deg)}to{transform:rotate(41deg)}}@keyframes tubePulse{to{filter:brightness(1.8);box-shadow:inset 2px 0 5px #d3ffe25c,0 0 15px #5adc9394}}@keyframes resetWheel{to{transform:rotate(1turn)}}@keyframes statusBlink{50%{opacity:.25}}@keyframes experimentApproach{50%{transform:translateX(-5px) rotate(-.5deg)}}@keyframes experimentOrient{50%{transform:translateX(-4px) rotate(-1deg)}}@keyframes experimentStartle{0%{transform:translateX(-18px) rotate(-2deg)}42%{transform:translateX(18px) rotate(2.5deg)}100%{transform:translateX(8px) rotate(.8deg)}}@keyframes experimentListen{50%{transform:translateX(-5px) rotate(-1.3deg)}}@keyframes experimentUnease{to{transform:translateX(5px) rotate(.7deg)}}@keyframes experimentWatch{50%{transform:translateX(-4px) rotate(-.6deg)}}@keyframes experimentBrace{50%{transform:translateX(5px) rotate(1deg) scaleY(.985)}}@keyframes experimentRetreat{to{transform:translateX(28px) rotate(1.4deg)}}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .sound-world{height:100dvh!important}.experiment-console{left:3%;top:13%;width:44%;height:58%;min-width:0;min-height:560px;padding:5.5% 6% 4%}.experiment-creature{top:91%!important;width:290px!important;max-width:35vw!important}.experiment-doctor{top:91%!important;width:300px!important;max-width:36vw!important}.sound-experiment .opening-cinematic,.sound-experiment .opening-choice-panel{width:min(390px,47vw)}.sound-experiment.panel-right .experiment-stage-panel,.sound-experiment.panel-right .experiment-treatment{right:20px}.experiment-temperament{right:16px;top:76px;bottom:auto;width:310px}.sound-stage-anticipation-retest .experiment-temperament{left:16px;right:auto}.experiment-trace{right:18px;bottom:86px;width:360px}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .sound-world{height:100dvh!important;background:#06080c}.sound-world .scene-art{background-position:44% center;filter:saturate(.72) brightness(.5) contrast(1.16)}.experiment-console{left:4%;top:10%;width:92%;height:53%;min-width:0;min-height:395px;padding:5.5% 6% 4%;filter:drop-shadow(0 16px 18px #000e)}.console-nameplate{padding:.42rem .5rem}.console-nameplate small{font-size:.38rem}.console-nameplate strong{font-size:.76rem}.console-stimuli button{padding:.28rem .1rem}.console-stimuli i{width:21px;height:21px}.console-stimuli b{font-size:.65rem}.console-stimuli span{font-size:.32rem}.console-lever{padding-left:0!important;width:53%;grid-template-columns:39% 1fr 1fr}.console-actions{width:32%}.console-status span{font-size:.35rem}.sound-practical{left:0;top:10%;width:100%;height:55%}.sound-wave-field{left:42%;top:29%;width:52%}.experiment-creature{top:94%!important;width:clamp(145px,39vw,178px)!important;max-width:none!important}.experiment-creature.performance-alert-startle,.experiment-creature.performance-galvanic-unease{width:clamp(158px,43vw,190px)!important}.experiment-doctor{top:94%!important;width:clamp(150px,41vw,185px)!important;min-width:0!important;max-width:none!important}.sound-experiment .experiment-stage-panel,.sound-experiment .experiment-treatment{left:0!important;right:0!important;width:100%;max-height:47dvh}.experiment-stage-panel h2{font-size:1.5rem}.participation-reading{margin:.5rem 0 .65rem;padding:.45rem .55rem}.experiment-fact{margin:.45rem 0 .65rem}.experiment-fact div{padding:.35rem .42rem}.experiment-temperament{display:none}.experiment-trace{left:8px;right:8px;top:62px;bottom:auto;width:auto;padding:.48rem .6rem .48rem 3.4rem}.experiment-trace:before{width:31px;height:31px;left:12px}.experiment-trace strong{font-size:.78rem}.experiment-trace p{font-size:.52rem}.sound-stage-select-stimulus .experiment-subtitle,.sound-stage-set-intensity .experiment-subtitle,.sound-stage-first-exposure .experiment-subtitle,.sound-stage-reset-apparatus .experiment-subtitle,.sound-stage-anticipation-retest .experiment-subtitle{display:none}.sound-stage-briefing .experiment-console,.sound-stage-observe-response .experiment-console,.sound-stage-treatment-decision .experiment-console,.sound-stage-conclusion .experiment-console{opacity:.48}.sound-stage-briefing .experiment-creature,.sound-stage-observe-response .experiment-creature,.sound-stage-treatment-decision .experiment-creature,.sound-stage-conclusion .experiment-creature,.sound-stage-briefing .experiment-doctor,.sound-stage-observe-response .experiment-doctor,.sound-stage-treatment-decision .experiment-doctor,.sound-stage-conclusion .experiment-doctor{top:55%!important}.sound-stage-briefing .experiment-creature,.sound-stage-observe-response .experiment-creature,.sound-stage-treatment-decision .experiment-creature,.sound-stage-conclusion .experiment-creature{left:30%!important}.sound-stage-briefing .experiment-doctor,.sound-stage-observe-response .experiment-doctor,.sound-stage-treatment-decision .experiment-doctor,.sound-stage-conclusion .experiment-doctor{left:72%!important}.experiment-touch{bottom:8px;right:8px}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .sound-world{height:100dvh!important}.sound-world .scene-art{background-position:center bottom}.experiment-console{left:2%;top:13%;width:43%;height:82%;min-width:0;min-height:0;padding:5% 5.5% 4%}.console-nameplate{padding:.24rem .35rem}.console-nameplate small{font-size:.27rem}.console-nameplate strong{font-size:.56rem;margin-top:.05rem}.console-stimuli{gap:2px}.console-stimuli i{width:16px;height:16px;margin-bottom:.08rem;font-size:.3rem}.console-stimuli b{font-size:.48rem}.console-stimuli span{display:none}.console-lever{padding-left:0!important;grid-template-columns:37% 1fr 1fr}.console-lever button{font-size:.35rem}.lever-track:before{display:none}.console-actions{width:33%}.console-reset{font-size:.3rem}.console-reset i{width:14px;height:14px;margin-bottom:.06rem}.console-trigger i{width:17px;height:9px;margin-bottom:.05rem}.console-trigger b{font-size:.34rem}.console-trigger span{display:none}.console-status{height:8%;padding:.16rem .3rem}.console-status span{font-size:.28rem}.experiment-creature{top:96%!important;width:19vw!important;max-width:none!important}.experiment-creature.performance-alert-startle,.experiment-creature.performance-galvanic-unease{width:21vw!important}.experiment-doctor{top:96%!important;width:18vw!important;min-width:115px!important;max-width:145px!important}.sound-practical{left:0;top:12%;width:49%;height:84%}.sound-wave-field{left:34%;top:39%;width:34%}.experiment-temperament{display:none}.experiment-trace{left:auto;right:8px;top:54px;bottom:auto;width:48vw;padding:.38rem .48rem .38rem 3rem}.experiment-trace:before{left:9px;width:27px;height:27px}.experiment-trace strong{font-size:.68rem}.experiment-trace p{display:none}.sound-stage-select-stimulus .experiment-subtitle,.sound-stage-set-intensity .experiment-subtitle,.sound-stage-first-exposure .experiment-subtitle,.sound-stage-reset-apparatus .experiment-subtitle,.sound-stage-anticipation-retest .experiment-subtitle{display:none}.sound-experiment .experiment-stage-panel,.sound-experiment .experiment-treatment{left:auto!important;right:0!important;width:52%;top:auto;bottom:0;max-height:calc(100dvh - 46px);overflow:auto;transform:none;padding:.7rem .8rem .75rem}.experiment-stage-panel h2{font-size:1.15rem}.experiment-stage-panel p{font-size:.69rem;line-height:1.3;margin-bottom:.35rem}.participation-reading{margin:.3rem 0 .45rem;padding:.3rem .4rem}.participation-reading span{display:none}.experiment-fact{margin:.3rem 0 .4rem}.experiment-fact div{padding:.25rem .3rem}.experiment-fact dt{font-size:.32rem}.experiment-fact dd{font-size:.58rem}.sound-stage-briefing .experiment-creature,.sound-stage-observe-response .experiment-creature,.sound-stage-treatment-decision .experiment-creature,.sound-stage-conclusion .experiment-creature{left:58%!important}.sound-stage-briefing .experiment-doctor,.sound-stage-observe-response .experiment-doctor,.sound-stage-treatment-decision .experiment-doctor,.sound-stage-conclusion .experiment-doctor{left:78%!important}.experiment-touch{right:8px;bottom:7px}
+}
+
+@media(max-width:370px) and (orientation:portrait){.experiment-console{top:9%;height:54%;min-height:340px}.console-nameplate small{display:none}.console-nameplate strong{font-size:.68rem}.console-stimuli span{display:none}.console-actions{width:35%}.console-lever{width:50%;padding-left:0!important;grid-template-columns:36% 1fr 1fr}.console-reset{font-size:.34rem}.console-reset i{width:18px;height:18px}.console-trigger span{display:none}.console-status span{font-size:.31rem}.experiment-trace p{display:none}}
+@media(prefers-reduced-motion:reduce){.sound-wave-field i,.console-needle,.console-tubes i,.console-reset i,.experiment-creature .opening-creature-body{animation:none!important}}
+
+/* Sequential opening expansion: event attention, temperament bioscope, and exterior grounds. */
+.opening-game .lab-backdrop{background-image:var(--opening-background)}
+.opening-game .scene-art{background-image:var(--opening-background);background-size:100% 100%;background-position:center}
+.opening-creature.performance-glass-startle{left:var(--opening-creature-x);top:var(--opening-floor-y);width:23%;z-index:30}
+.opening-creature.performance-glass-startle .opening-creature-body{animation:glassStartle .54s cubic-bezier(.15,.8,.2,1) both;transform-origin:50% 95%}
+.opening-creature.performance-glass-startle .opening-creature-body img{filter:saturate(.62) brightness(.82) contrast(1.2) drop-shadow(-10px -4px 12px #8ec8ff50)}
+.opening-creature.performance-glass-startle .opening-creature-blink{left:31%;top:10%;opacity:.8;animation:none;transform:rotate(-8deg)}
+.opening-creature.performance-outside-alert .opening-creature-body{animation:outsideWatch 4.8s ease-in-out infinite}
+.opening-creature.performance-outside-alert .opening-creature-body img{filter:saturate(.72) brightness(.8) contrast(1.1) drop-shadow(-9px -5px 12px #8ec8ff48)}
+.opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor{opacity:.16;filter:brightness(.38) saturate(.35) blur(.25px) drop-shadow(0 16px 13px #000f)}
+.opening-stage-glass-impact .opening-glass,.opening-stage-fear .opening-glass{opacity:1;left:43%;top:39%;width:96px;height:112px;clip-path:none;background:radial-gradient(circle at 48% 48%,#f6fdff 0 2px,#b9e7ffcf 3px 8px,#8bc8e440 9px 23px,transparent 45px);filter:drop-shadow(0 0 13px #d8f5ff) drop-shadow(0 0 28px #7bb9df88)}
+.opening-stage-glass-impact .opening-glass:before,.opening-stage-fear .opening-glass:before{content:'';position:absolute;left:30px;top:22px;width:34px;height:48px;border:2px solid #eafaff;border-top-width:5px;border-radius:38% 38% 48% 48%;background:linear-gradient(160deg,#dff8ff42,transparent 48%);box-shadow:inset 0 0 10px #bdefff88,0 0 12px #e9fbff;transform:rotate(-34deg);transform-origin:50% 80%}
+.opening-stage-glass-impact .opening-glass:after,.opening-stage-fear .opening-glass:after{content:'';position:absolute;left:42px;top:46px;width:13px;height:13px;background:#f7fdff;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 36%);box-shadow:0 0 12px 5px #d9f6ff,0 0 30px 12px #7ac6f080}
+.opening-stage-glass-impact .opening-glass i,.opening-stage-fear .opening-glass i{position:absolute;width:9px;height:28px;background:linear-gradient(#effcff,transparent);clip-path:polygon(50% 0,100% 100%,0 78%);animation:glassShard .64s ease-out both}
+.opening-glass i:nth-child(1){left:14%;top:4%;transform:rotate(-28deg)}.opening-glass i:nth-child(2){left:52%;top:28%;transform:rotate(38deg);animation-delay:.04s!important}.opening-glass i:nth-child(3){right:8%;top:10%;transform:rotate(72deg);animation-delay:.08s!important}
+.opening-stage-glass-impact .opening-accident-flash{animation:accidentFlash 1.2s ease-out both;background:radial-gradient(circle at 46% 46%,#effbffec,transparent 29%)}
+.opening-stage-glass-impact .storm-flash,.opening-stage-fear .storm-flash{opacity:.24;animation:none}.opening-stage-glass-impact .chemical-bloom,.opening-stage-fear .chemical-bloom{opacity:.16}
+.opening-stage-glass-impact .opening-world:after,.opening-stage-fear .opening-world:after{background:radial-gradient(circle at 46% 46%,#dff7ff57,transparent 18%),linear-gradient(90deg,#02040970,transparent 18% 78%,#0203087a)}
+
+.location-laboratory-grounds{background:linear-gradient(180deg,#05091200 58%,#02050ae8),var(--opening-background) center/cover no-repeat}
+.location-laboratory-grounds .scene-art{filter:saturate(.83) brightness(.72) contrast(1.1)}
+.location-laboratory-grounds .chemical-bloom,.location-laboratory-grounds .candle-bloom,.location-laboratory-grounds .coil-energy{display:none}
+.location-laboratory-grounds .rain-layer{left:0;top:0;width:100%;height:100%;opacity:.52;background:repeating-linear-gradient(104deg,transparent 0 14px,#d8e8ff25 15px,#d8e8ff10 16px,transparent 17px);mask-image:linear-gradient(#000,transparent 96%);animation-duration:1.8s}
+.location-laboratory-grounds .low-fog{height:34%;opacity:.58;background:radial-gradient(ellipse at 28% 78%,#b7cddd42,transparent 46%),radial-gradient(ellipse at 70% 84%,#9db4c944,transparent 48%)}
+.location-laboratory-grounds .opening-world:after{background:linear-gradient(180deg,#06112720,transparent 48%,#02050aa5 100%),radial-gradient(ellipse at 48% 34%,transparent 42%,#02040a78 100%)}
+.location-laboratory-grounds .opening-creature-body img,.location-laboratory-grounds .opening-doctor img{filter:saturate(.73) brightness(.8) contrast(1.1) drop-shadow(-9px -5px 12px #8ec8ff48) drop-shadow(7px -2px 8px #e8a95d1c)}
+
+.temperament-instrument{position:fixed;z-index:62;right:26px;bottom:94px;width:min(350px,31vw);display:grid;grid-template-columns:68px 1fr;gap:.72rem;padding:.72rem .8rem .68rem;background:linear-gradient(145deg,#171218f5,#05070bed);border:1px solid #745f43;border-left:3px solid #a98750;box-shadow:0 18px 46px #000d,inset 0 1px #e8c47720;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);animation:temperamentIn .48s ease-out}
+.temperament-instrument:before{content:'';position:absolute;inset:5px;border:1px solid #9b7c4933;pointer-events:none}
+.temperament-dial{position:relative;grid-row:1/3;width:62px;height:62px;border-radius:50%;border:2px solid #8a7049;background:radial-gradient(circle,#25382f 0 13%,#0b0e11 15% 52%,#241b20 54%);box-shadow:inset 0 0 14px #000,0 0 13px #6ec18b20}
+.temperament-dial:before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px dashed #b797625c}.temperament-dial span{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#d3b36f;box-shadow:0 0 8px #e6be67}.temperament-dial i{position:absolute;left:50%;bottom:50%;width:2px;height:23px;background:linear-gradient(#e4c37e,#6f5031);transform-origin:50% 100%;transition:transform .5s ease}
+.temperament-copy{position:relative;min-width:0}.temperament-copy small{font:700 .47rem var(--ui);letter-spacing:.19em;text-transform:uppercase;color:#75c894}.temperament-copy strong{display:block;margin:.1rem 0 .18rem;font:700 1rem var(--display);letter-spacing:.035em;color:#f4e9dc}.temperament-copy p{margin:0;color:#aaa0a1;font-size:.68rem;line-height:1.35}
+.temperament-pulse{grid-column:2;display:flex;align-items:center;height:8px;gap:3px;overflow:hidden}.temperament-pulse i{display:block;width:18%;height:1px;background:#6dbc88;box-shadow:0 0 5px #6dbc88;animation:temperamentPulse 1.7s ease-in-out infinite}.temperament-pulse i:nth-child(2){height:4px;animation-delay:.1s}.temperament-pulse i:nth-child(3){height:7px;animation-delay:.2s}.temperament-pulse i:nth-child(4){height:3px;animation-delay:.3s}.temperament-pulse i:nth-child(5){animation-delay:.4s}
+.temperament-portrait{position:relative;grid-row:1/3;width:62px;height:62px;margin:0;overflow:hidden;border:1px solid #8a7049;background:radial-gradient(circle at 50% 35%,#3a3028,#090b0e 72%);box-shadow:inset 0 0 0 3px #090a0dc7,inset 0 0 18px #000,0 0 13px var(--temperament-glow,#6ec18b33);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
+.temperament-portrait:after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #d3b36f38;background:linear-gradient(118deg,#fff1c514,transparent 34% 74%,#0005)}
+.temperament-portrait img{position:absolute;left:50%;top:80%;width:168%;height:auto;max-width:none;transform:translate(-50%,-50%);filter:saturate(.86) contrast(1.06) brightness(1.08);transition:opacity .3s ease,filter .4s ease}
+.portrait-curiosity{--temperament-glow:#d1a65c42}.portrait-fear{--temperament-glow:#6f9da94d}.portrait-sorrow{--temperament-glow:#7c829a45}.portrait-anger{--temperament-glow:#b7473f52}.portrait-hope{--temperament-glow:#d6aa5c55}.portrait-calm{--temperament-glow:#72b58e3d}
+.temperament-frightened{border-left-color:#cf8f55}.temperament-frightened .temperament-copy small{color:#ffd49e;background:transparent;text-shadow:0 1px 5px #000}.temperament-frightened .temperament-pulse i{background:#d69761;box-shadow:0 0 6px #d69761}.temperament-furious{border-left-color:#a84f45}.temperament-furious .temperament-copy small{color:#ffaaa2;background:transparent}.temperament-furious .temperament-pulse i{background:#cf6158}
+
+@keyframes glassStartle{0%{transform:translateX(0) rotate(0)}30%{transform:translateX(11px) rotate(2.3deg)}100%{transform:translateX(4px) rotate(.6deg)}}
+@keyframes glassShard{from{opacity:1;translate:0 -12px}to{opacity:.25;translate:4px 18px}}
+@keyframes outsideWatch{0%,100%{transform:rotate(0)}50%{transform:translateY(-2px) rotate(-.65deg)}}
+@keyframes temperamentIn{from{opacity:0;transform:translateX(15px)}}@keyframes temperamentPulse{50%{opacity:.35;transform:scaleY(.45)}}
+
+@media(min-width:1051px){
+  .opening-stage-glass-impact .opening-creature,.opening-stage-fear .opening-creature{left:58%!important}.opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor,.opening-stage-doctor-response .opening-doctor{left:34%!important}
+  .location-laboratory-grounds .opening-creature{width:20%}.location-laboratory-grounds .opening-doctor{width:17%}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-stage-glass-impact .opening-creature,.opening-stage-fear .opening-creature,.opening-stage-doctor-response .opening-creature{left:66%!important;top:calc(100dvh - min(32dvh,300px) - 18px)!important;width:310px!important}
+  .opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor,.opening-stage-doctor-response .opening-doctor{left:28%!important;top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-stage-first-feeling .opening-creature,.opening-stage-first-communication .opening-creature,.opening-stage-communication-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-outside-arrival .opening-creature,.opening-stage-outside-sensation .opening-creature,.opening-stage-outside-response .opening-creature,.opening-stage-transition .opening-creature{left:39%!important;top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-stage-first-feeling .opening-doctor,.opening-stage-first-communication .opening-doctor,.opening-stage-communication-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-outside-arrival .opening-doctor,.opening-stage-outside-sensation .opening-doctor,.opening-stage-outside-response .opening-doctor,.opening-stage-transition .opening-doctor{left:73%!important;top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-stage-exterior-threshold .opening-world{height:calc(100dvh - 230px)!important}.opening-stage-exterior-threshold .opening-creature,.opening-stage-exterior-threshold .opening-doctor{top:calc(100% - 18px)!important}
+  .opening-stage-exterior-threshold .opening-subtitle{left:14px;right:auto;bottom:18px;width:calc(100vw - 210px);transform:none;text-align:left;background:#05070deb;border-left:1px solid var(--brass)}
+  .opening-stage-glass-impact .opening-subtitle,.opening-stage-fear .opening-subtitle,.opening-stage-doctor-response .opening-subtitle,.opening-stage-first-feeling .opening-subtitle,.opening-stage-first-communication .opening-subtitle,.opening-stage-communication-response .opening-subtitle,.opening-stage-relationship .opening-subtitle,.opening-stage-outside-arrival .opening-subtitle,.opening-stage-outside-sensation .opening-subtitle,.opening-stage-outside-response .opening-subtitle,.opening-stage-transition .opening-subtitle{display:none}
+  .opening-stage-outside-arrival .opening-world,.opening-stage-outside-sensation .opening-world{height:calc(100dvh - 190px)!important}
+  .opening-stage-outside-arrival .opening-creature,.opening-stage-outside-sensation .opening-creature,.opening-stage-outside-arrival .opening-doctor,.opening-stage-outside-sensation .opening-doctor{top:calc(100dvh - 208px)!important}
+  .temperament-instrument{right:16px;top:78px;bottom:auto;width:320px}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-stage-glass-impact .opening-creature,.opening-stage-fear .opening-creature,.opening-stage-doctor-response .opening-creature{left:67%!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important;width:clamp(166px,44vw,190px)!important}
+  .opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor,.opening-stage-doctor-response .opening-doctor{left:26%!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-stage-first-feeling .opening-creature,.opening-stage-first-communication .opening-creature,.opening-stage-communication-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-outside-arrival .opening-creature,.opening-stage-outside-sensation .opening-creature,.opening-stage-outside-response .opening-creature,.opening-stage-transition .opening-creature{left:31%!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-stage-first-feeling .opening-doctor,.opening-stage-first-communication .opening-doctor,.opening-stage-communication-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-outside-arrival .opening-doctor,.opening-stage-outside-sensation .opening-doctor,.opening-stage-outside-response .opening-doctor,.opening-stage-transition .opening-doctor{left:74%!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-stage-exterior-threshold .opening-world{height:calc(100dvh - 220px)!important}.opening-stage-exterior-threshold .opening-creature,.opening-stage-exterior-threshold .opening-doctor{top:calc(100% - 12px)!important}
+  .opening-stage-exterior-threshold .opening-subtitle{left:14px;right:14px;bottom:150px;width:auto;transform:none;padding:.55rem .7rem;text-align:left;background:#05070df2;border-left:1px solid var(--brass)}
+  .opening-stage-exterior-threshold .story-interact{top:54px;bottom:auto}.opening-stage-exterior-threshold .opening-touch{right:10px;bottom:8px}
+  .opening-stage-creation .opening-subtitle,.opening-stage-doctor-introduction .opening-subtitle,.opening-stage-first-contact-choice .opening-subtitle,.opening-stage-glass-impact .opening-subtitle,.opening-stage-fear .opening-subtitle,.opening-stage-doctor-response .opening-subtitle,.opening-stage-first-feeling .opening-subtitle,.opening-stage-first-communication .opening-subtitle,.opening-stage-communication-response .opening-subtitle,.opening-stage-relationship .opening-subtitle,.opening-stage-outside-arrival .opening-subtitle,.opening-stage-outside-sensation .opening-subtitle,.opening-stage-outside-response .opening-subtitle,.opening-stage-transition .opening-subtitle{display:none}
+  .temperament-instrument{left:8px;right:8px;top:58px;bottom:auto;width:auto;grid-template-columns:45px 1fr;padding:.45rem .52rem;gap:.5rem}.temperament-dial{width:42px;height:42px}.temperament-dial i{height:16px}.temperament-copy strong{font-size:.78rem}.temperament-copy p{font-size:.57rem;line-height:1.25}.temperament-pulse{display:none}
+  .location-laboratory-grounds .scene-art{background-position:58% center}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-stage-glass-impact .opening-creature,.opening-stage-fear .opening-creature,.opening-stage-doctor-response .opening-creature{left:56%!important;top:92%!important;width:21vw!important}.opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor,.opening-stage-doctor-response .opening-doctor{left:29%!important;top:92%!important}
+  .opening-stage-first-communication .opening-creature,.opening-stage-communication-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-outside-arrival .opening-creature,.opening-stage-outside-sensation .opening-creature,.opening-stage-outside-response .opening-creature,.opening-stage-transition .opening-creature{left:58%!important;top:92%!important}
+  .opening-stage-first-communication .opening-doctor,.opening-stage-communication-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-outside-arrival .opening-doctor,.opening-stage-outside-sensation .opening-doctor,.opening-stage-outside-response .opening-doctor,.opening-stage-transition .opening-doctor{left:80%!important;top:92%!important}
+  .opening-stage-exterior-threshold .opening-doctor{top:92%!important}.opening-stage-exterior-threshold .opening-subtitle{left:10px;right:auto;bottom:8px;width:48vw;transform:none}
+  .temperament-instrument{left:8px;right:auto;top:48px;bottom:auto;width:220px;grid-template-columns:38px 1fr;padding:.35rem .45rem;gap:.45rem}.temperament-dial{width:36px;height:36px}.temperament-dial i{height:13px}.temperament-copy strong{font-size:.72rem}.temperament-copy p{display:none}.temperament-pulse{display:none}
+  .location-laboratory-grounds .scene-art{background-position:52% center}
+}
+
+@media(min-width:1051px){
+  .opening-stage-doctor-response .temperament-instrument{left:32px;right:auto;bottom:94px}
+}
+
+@media(prefers-reduced-motion:reduce){.temperament-instrument,.temperament-pulse i,.opening-creature.performance-glass-startle .opening-creature-body,.opening-glass i{animation:none!important}}
+
+@media(max-width:760px){.temperament-portrait{width:44px;height:44px}.temperament-portrait img{width:172%}}
+@media(max-width:760px) and (orientation:landscape){.temperament-portrait{width:44px;height:44px}}
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){.temperament-portrait{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.temperament-portrait img{transition:none!important}}
+
+@media(prefers-reduced-motion:reduce){.opening-menu{animation:none}.opening-creature-body{animation:none!important}}
+
+/* Evaluation refinement: compose actors in viewport space below the HUD. */
+@media(max-width:1050px){
+  .opening-world{left:0!important;top:0;width:100vw!important;height:100dvh!important;transform:none!important}
+  .opening-world .scene-art{background-size:cover;background-position:center}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-world{height:calc(100dvh - min(32dvh,300px))!important}
+  .opening-world .scene-art{background-position:center bottom}
+  .opening-creature{width:300px!important;max-width:37vw;top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-creature.performance-fear{width:320px!important;max-width:39vw}
+  .opening-doctor{width:330px!important;min-width:0!important;max-width:40vw!important;top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{left:42%!important}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:74%!important}
+  .opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{left:68%!important}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:30%!important}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{top:calc(100dvh - min(32dvh,300px) - 18px)!important}
+  .opening-stage-first-contact .opening-world,.opening-stage-accident-setup .opening-world{height:calc(100dvh - 230px)!important}
+  .opening-stage-first-contact .opening-creature,.opening-stage-accident-setup .opening-creature,.opening-stage-first-contact .opening-doctor,.opening-stage-accident-setup .opening-doctor{top:calc(100% - 18px)!important}
+  .opening-stage-first-contact .opening-subtitle,.opening-stage-accident-setup .opening-subtitle{left:14px;right:auto;bottom:18px;width:calc(100vw - 210px);transform:none;text-align:left;background:#05070deb;border-left:1px solid var(--brass)}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-world{height:calc(100dvh - min(48dvh,260px))!important}
+  .opening-world .scene-art{background-position:center bottom}
+  .opening-creature{width:clamp(150px,41vw,180px)!important;max-width:none!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-creature.performance-fear{width:clamp(162px,44vw,190px)!important;max-width:none!important}
+  .opening-doctor{width:clamp(165px,44vw,190px)!important;min-width:0!important;max-width:none!important;top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-stage-creation .opening-creature,.opening-stage-doctor-introduction .opening-creature,.opening-stage-first-contact-choice .opening-creature,.opening-stage-first-feeling .opening-creature,.opening-stage-feeling-response .opening-creature,.opening-stage-relationship .opening-creature,.opening-stage-transition .opening-creature{left:31%!important}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{left:74%!important}
+  .opening-stage-accident .opening-creature,.opening-stage-accident-response .opening-creature{left:69%!important}
+  .opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor{left:28%!important}
+  .opening-stage-creation .opening-doctor,.opening-stage-doctor-introduction .opening-doctor,.opening-stage-first-contact-choice .opening-doctor,.opening-stage-accident .opening-doctor,.opening-stage-accident-response .opening-doctor,.opening-stage-first-feeling .opening-doctor,.opening-stage-feeling-response .opening-doctor,.opening-stage-relationship .opening-doctor,.opening-stage-transition .opening-doctor{top:calc(100dvh - min(48dvh,260px) - 14px)!important}
+  .opening-stage-first-contact .opening-world,.opening-stage-accident-setup .opening-world{height:calc(100dvh - 220px)!important}
+  .opening-stage-first-contact .opening-creature,.opening-stage-accident-setup .opening-creature,.opening-stage-first-contact .opening-doctor,.opening-stage-accident-setup .opening-doctor{top:calc(100% - 12px)!important}
+  .opening-stage-first-contact .opening-subtitle,.opening-stage-accident-setup .opening-subtitle{left:14px;right:14px;bottom:150px;width:auto;transform:none;padding:.55rem .7rem;text-align:left;background:#05070df2;border-left:1px solid var(--brass)}
+  .opening-stage-first-contact .story-interact,.opening-stage-accident-setup .story-interact{top:54px;bottom:auto}
+  .opening-stage-first-contact .opening-touch,.opening-stage-accident-setup .opening-touch{right:10px;bottom:8px}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-creature{left:53%;top:92%;width:19vw!important;max-width:none!important}
+  .opening-creature.performance-fear{width:21vw!important}
+  .opening-doctor{width:18vw!important;min-width:120px!important;max-width:145px!important;top:92%!important}
+  .opening-stage-first-contact .opening-doctor,.opening-stage-accident-setup .opening-doctor{top:92%!important}
+  .opening-stage-first-contact .opening-subtitle,.opening-stage-accident-setup .opening-subtitle{left:10px;right:auto;bottom:8px;width:48vw;transform:none}
+}
+
+/* Attention correction: compose the event, gaze, maker, and instrument as separate readable targets. */
+.opening-stage-doctor-response .opening-doctor{left:82%!important;opacity:1;filter:drop-shadow(0 16px 13px #000e)}
+.opening-stage-doctor-response .opening-creature{left:58%!important}
+.opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor{left:24%!important}
+.opening-stage-glass-impact .opening-creature-body img,.opening-stage-fear .opening-creature-body img{filter:saturate(.66) brightness(.78) contrast(1.18) drop-shadow(-13px -4px 14px #b8ebff6b)}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-stage-doctor-response .opening-creature{left:48%!important}
+  .opening-stage-doctor-response .opening-doctor{left:77%!important}
+  .opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor{left:20%!important}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-stage-doctor-response .opening-creature{left:43%!important}
+  .opening-stage-doctor-response .opening-doctor{left:76%!important}
+  .opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor{left:19%!important}
+  .opening-stage-glass-impact .opening-glass,.opening-stage-fear .opening-glass{left:41%;top:35%;transform:scale(.78);transform-origin:center}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-stage-glass-impact .opening-creature,.opening-stage-fear .opening-creature{left:40%!important}
+  .opening-stage-glass-impact .opening-doctor,.opening-stage-fear .opening-doctor{left:8%!important}
+  .opening-stage-glass-impact .opening-glass,.opening-stage-fear .opening-glass{left:28%;top:31%;transform:scale(.72);transform-origin:center}
+  .opening-stage-doctor-response .opening-creature{left:65%!important;top:92%!important;width:21vw!important}
+  .opening-stage-doctor-response .opening-doctor{left:85%!important;top:92%!important}
+  .opening-stage-outside-arrival .opening-creature,.opening-stage-outside-sensation .opening-creature,.opening-stage-outside-response .opening-creature,.opening-stage-transition .opening-creature{left:25%!important;top:92%!important}
+  .opening-stage-outside-arrival .opening-doctor,.opening-stage-outside-sensation .opening-doctor,.opening-stage-outside-response .opening-doctor,.opening-stage-transition .opening-doctor{left:43%!important;top:92%!important}
+  .temperament-instrument{left:8px;right:auto;top:48px;bottom:auto;width:260px;grid-template-columns:38px 1fr;padding:.35rem .45rem;gap:.45rem}
+  .temperament-copy p{display:block;font-size:.49rem;line-height:1.15;max-width:205px}
+  .opening-stage-doctor-response .temperament-instrument,.opening-stage-first-feeling .temperament-instrument{left:10px;right:auto;top:auto;bottom:8px;width:300px}
+  .opening-stage-glass-impact .opening-subtitle,.opening-stage-fear .opening-subtitle,.opening-stage-doctor-response .opening-subtitle,.opening-stage-first-feeling .opening-subtitle,.opening-stage-first-communication .opening-subtitle,.opening-stage-communication-response .opening-subtitle,.opening-stage-relationship .opening-subtitle,.opening-stage-outside-arrival .opening-subtitle,.opening-stage-outside-sensation .opening-subtitle,.opening-stage-outside-response .opening-subtitle,.opening-stage-transition .opening-subtitle{display:none!important}
+}
+
+/* Phase 1 — a factual lesson becomes remembered behavior. */
+.phase1-burner,.phase1-door-mechanism,.phase1-exterior-lantern{position:absolute;z-index:23;display:none;pointer-events:none}
+.phase1-burner{left:26%;top:57%;width:70px;height:145px}
+.phase1-burner:before{content:'';position:absolute;left:24px;bottom:0;width:28px;height:66px;border:2px solid #746552;background:linear-gradient(90deg,#191719,#62533d 45%,#121315);box-shadow:0 8px 14px #000c,inset 0 1px #e5be7140}
+.phase1-burner:after{content:'';position:absolute;left:15px;bottom:59px;width:48px;height:11px;border:2px solid #8b7656;background:#19171a;box-shadow:0 0 8px #000}
+.phase1-burner i{position:absolute;z-index:2;left:25px;bottom:70px;width:27px;height:58px;border-radius:52% 48% 48% 52%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 72%,#f7f0bc 0 10%,#e5b65a 22%,#74d89d 49%,#2c86a8a8 67%,transparent 70%);filter:drop-shadow(0 0 8px #ffd27a) drop-shadow(0 0 22px #59d49e);transform-origin:50% 100%;animation:phase1Flame 1.45s ease-in-out infinite}
+.phase1-burner span{position:absolute;left:-80px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#e6bd5630,transparent 65%);mix-blend-mode:screen;animation:phase1Glow 2.2s ease-in-out infinite}
+.opening-stage-fire-lesson .phase1-burner,.opening-stage-fire-pain .phase1-burner,.opening-stage-fire-response .phase1-burner{display:block}
+.opening-stage-fire-pain .phase1-burner i{animation:phase1FlamePain .5s ease-out both,phase1Flame 1.45s .5s ease-in-out infinite}
+.opening-stage-fire-lesson .opening-world:after,.opening-stage-fire-pain .opening-world:after,.opening-stage-fire-response .opening-world:after{background:radial-gradient(circle at 29% 59%,#e5b75a38,transparent 18%),linear-gradient(90deg,#02040965,transparent 23% 78%,#02030872)}
+
+.phase1-door-mechanism{right:7%;top:49%;width:120px;height:210px;border-right:7px solid #18161a}
+.phase1-door-mechanism:before{content:'';position:absolute;right:2px;top:30px;width:72px;height:72px;border:8px double #8e744e;border-radius:50%;background:repeating-conic-gradient(#322a25 0 10deg,#8b704a 11deg 16deg);box-shadow:0 0 0 4px #141318,0 8px 20px #000d}
+.phase1-door-mechanism:after{content:'';position:absolute;right:40px;top:62px;width:74px;height:8px;background:linear-gradient(90deg,#3a3027,#c29f63,#322821);transform:rotate(-26deg);transform-origin:right center;box-shadow:0 3px 6px #000}
+.phase1-door-mechanism i{position:absolute;right:68px;top:102px;width:8px;height:78px;background:linear-gradient(#a48654,#332920);transform:rotate(14deg);box-shadow:0 4px 8px #000}
+.phase1-door-mechanism span{position:absolute;right:-18px;top:-30px;width:150px;height:230px;background:radial-gradient(ellipse,#bd9a5320,transparent 68%)}
+.opening-stage-exterior-threshold .phase1-door-mechanism,.opening-stage-door-cooperation .phase1-door-mechanism{display:block}
+.opening-stage-door-cooperation .phase1-door-mechanism:before{animation:phase1Gear 3s ease-in-out infinite}
+
+.phase1-exterior-lantern{right:24%;top:40%;width:70px;height:205px}
+.phase1-exterior-lantern:before{content:'';position:absolute;left:27px;top:0;width:9px;height:205px;background:linear-gradient(#1c2127,#766344 48%,#11151a);box-shadow:6px 8px 14px #000c}
+.phase1-exterior-lantern:after{content:'';position:absolute;left:4px;top:35px;width:54px;height:68px;clip-path:polygon(18% 0,82% 0,100% 20%,88% 100%,12% 100%,0 20%);border:2px solid #a58752;background:radial-gradient(circle at 50% 58%,#fff0a6 0 8%,#d7943e 18%,#8f4c2329 44%,#0b1116dd 65%);box-shadow:0 0 18px #d7984f8a,0 0 55px #d7984f35}
+.phase1-exterior-lantern i{position:absolute;left:-80px;top:-45px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#e7aa4d2d,transparent 66%);animation:phase1Glow 2.4s ease-in-out infinite}
+.opening-stage-lantern-recall .phase1-exterior-lantern,.opening-stage-outside-sensation .phase1-exterior-lantern,.opening-stage-outside-response .phase1-exterior-lantern{display:block}
+
+.mnemonic-trace{position:fixed;z-index:64;left:32px;bottom:94px;width:min(360px,32vw);padding:.8rem 1rem .8rem 4.6rem;background:linear-gradient(145deg,#151117f7,#05070bf2);border:1px solid #745f43;border-left:4px solid #78bf92;box-shadow:0 18px 48px #000e,inset 0 1px #e6c4751f;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%);animation:mnemonicIn .48s ease-out}
+.mnemonic-trace:before{content:'M';position:absolute;left:16px;top:50%;width:42px;height:42px;display:grid;place-items:center;transform:translateY(-50%) rotate(45deg);border:1px solid #a88952;background:#121016;color:#d9bd79;font:700 .9rem var(--display);box-shadow:inset 0 0 0 4px #282026,0 0 20px #79d39b24}
+.mnemonic-trace small{display:block;font:700 .47rem var(--ui);letter-spacing:.19em;text-transform:uppercase;color:#78cf98}.mnemonic-trace strong{display:block;margin:.12rem 0;font:700 1.12rem var(--display);letter-spacing:.08em;color:#fff4df}.mnemonic-trace p{margin:0;color:#b9afb0;font-size:.7rem;line-height:1.35}.mnemonic-trace>i{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#69cb8f,transparent);box-shadow:0 0 8px #69cb8f}
+.opening-stage-fire-pain .temperament-instrument,.opening-stage-lantern-recall .temperament-instrument{right:26px;left:auto}
+
+.opening-creature.performance-observing-fire .opening-creature-body{animation:phase1Observe 3.8s ease-in-out infinite}
+.opening-creature.performance-fire-recoil{width:22%}.opening-creature.performance-fire-recoil .opening-creature-body{animation:phase1Recoil .58s cubic-bezier(.2,.9,.2,1) both}.opening-creature.performance-fire-recoil .opening-creature-body img{filter:saturate(.7) brightness(.78) contrast(1.16) drop-shadow(-10px -3px 12px #e7ae5a55)}
+.opening-creature.performance-following .opening-creature-body{animation:phase1Follow 1.2s ease-in-out infinite}
+.opening-creature.performance-hesitate .opening-creature-body{animation:openingUncertain 3.2s ease-in-out infinite}
+.opening-creature.performance-refuse .opening-creature-body{animation:openingHurt 4s ease-in-out infinite;filter:saturate(.74)}
+.opening-creature.performance-cooperate .opening-creature-body{animation:phase1Brace 2.5s ease-in-out infinite}
+.opening-creature.performance-recall-avoid .opening-creature-body{animation:phase1Avoid .72s ease-out both}
+.opening-creature.performance-recall-investigate .opening-creature-body{animation:phase1Observe 3.2s ease-in-out infinite}
+.opening-stage-door-cooperation .opening-doctor{left:80%!important}.opening-stage-door-cooperation .opening-creature{left:58%!important}
+.opening-stage-fire-pain .opening-doctor,.opening-stage-fire-response .opening-doctor{left:30%!important}.opening-stage-fire-pain .opening-creature,.opening-stage-fire-response .opening-creature{left:53%!important}
+.opening-stage-lantern-recall .opening-creature{left:42%!important}.opening-stage-lantern-recall .opening-doctor{left:66%!important}
+
+@keyframes phase1Flame{0%,100%{transform:scale(.94,1) rotate(-2deg)}50%{transform:translateY(-4px) scale(1.06,1.12) rotate(3deg)}}
+@keyframes phase1FlamePain{0%{transform:scale(.8)}35%{transform:translateY(-9px) scale(1.35,1.2);filter:brightness(1.6)}100%{transform:scale(1)}}
+@keyframes phase1Glow{50%{opacity:.62;transform:scale(.94)}}
+@keyframes phase1Gear{50%{transform:rotate(16deg)}}
+@keyframes mnemonicIn{from{opacity:0;transform:translateX(-18px)}}
+@keyframes phase1Observe{50%{transform:translateX(-3px) rotate(-.7deg)}}
+@keyframes phase1Recoil{from{transform:translateX(-12px) rotate(-2deg)}to{transform:translateX(7px) rotate(.8deg)}}
+@keyframes phase1Follow{50%{transform:translateY(-3px) rotate(-.4deg)}}
+@keyframes phase1Brace{50%{transform:translateX(4px) rotate(.5deg)}}
+@keyframes phase1Avoid{from{transform:translateX(0)}to{transform:translateX(-10px) rotate(-1.2deg)}}
+
+@media(min-width:1051px){
+  .opening-stage-fire-pain .opening-cinematic,.opening-stage-fire-response .opening-choice-panel{right:32px;left:auto}
+  .opening-stage-door-cooperation .temperament-instrument{left:32px;right:auto;bottom:92px}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-stage-fire-pain .opening-world,.opening-stage-fire-response .opening-world,.opening-stage-door-cooperation .opening-world,.opening-stage-lantern-recall .opening-world{height:calc(100dvh - min(32dvh,300px))!important}
+  .opening-stage-fire-pain .opening-creature,.opening-stage-fire-response .opening-creature,.opening-stage-door-cooperation .opening-creature,.opening-stage-lantern-recall .opening-creature{top:calc(100dvh - min(32dvh,300px) - 18px)!important;width:300px!important;max-width:37vw}
+  .opening-stage-fire-pain .opening-doctor,.opening-stage-fire-response .opening-doctor,.opening-stage-door-cooperation .opening-doctor,.opening-stage-lantern-recall .opening-doctor{top:calc(100dvh - min(32dvh,300px) - 18px)!important;width:330px!important;min-width:0!important;max-width:40vw!important}
+  .mnemonic-trace{left:14px;top:78px;bottom:auto;width:320px}
+  .opening-stage-fire-pain .opening-subtitle,.opening-stage-fire-response .opening-subtitle,.opening-stage-door-cooperation .opening-subtitle,.opening-stage-lantern-recall .opening-subtitle{display:none}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-stage-fire-pain .opening-creature,.opening-stage-fire-response .opening-creature,.opening-stage-door-cooperation .opening-creature,.opening-stage-lantern-recall .opening-creature{top:calc(100dvh - min(48dvh,260px) - 14px)!important;width:clamp(150px,41vw,180px)!important}
+  .opening-stage-fire-pain .opening-doctor,.opening-stage-fire-response .opening-doctor,.opening-stage-door-cooperation .opening-doctor,.opening-stage-lantern-recall .opening-doctor{top:calc(100dvh - min(48dvh,260px) - 14px)!important;width:clamp(165px,44vw,190px)!important;min-width:0!important}
+  .opening-stage-fire-pain .opening-creature,.opening-stage-fire-response .opening-creature{left:66%!important}.opening-stage-fire-pain .opening-doctor,.opening-stage-fire-response .opening-doctor{left:27%!important}
+  .opening-stage-door-cooperation .opening-creature{left:43%!important}.opening-stage-door-cooperation .opening-doctor{left:76%!important}
+  .opening-stage-lantern-recall .opening-creature{left:31%!important}.opening-stage-lantern-recall .opening-doctor{left:74%!important}
+  .mnemonic-trace{left:8px;right:8px;top:148px;bottom:auto;width:auto;padding:.52rem .65rem .52rem 3.5rem}.mnemonic-trace:before{left:12px;width:32px;height:32px}.mnemonic-trace strong{font-size:.86rem}.mnemonic-trace p{font-size:.58rem}
+  .opening-stage-fire-pain .opening-subtitle,.opening-stage-fire-response .opening-subtitle,.opening-stage-door-cooperation .opening-subtitle,.opening-stage-lantern-recall .opening-subtitle{display:none}
+  .phase1-burner{transform:scale(.78);transform-origin:bottom center}.phase1-door-mechanism{transform:scale(.76);transform-origin:bottom right}.phase1-exterior-lantern{right:13%;transform:scale(.72);transform-origin:bottom center}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-stage-fire-pain .opening-creature,.opening-stage-fire-response .opening-creature{left:39%!important;top:92%!important;width:21vw!important}.opening-stage-fire-pain .opening-doctor,.opening-stage-fire-response .opening-doctor{left:10%!important;top:92%!important}
+  .opening-stage-door-cooperation .opening-creature{left:65%!important;top:92%!important;width:20vw!important}.opening-stage-door-cooperation .opening-doctor{left:84%!important;top:92%!important}
+  .opening-stage-lantern-recall .opening-creature{left:24%!important;top:92%!important;width:20vw!important}.opening-stage-lantern-recall .opening-doctor{left:43%!important;top:92%!important}
+  .opening-stage-fire-pain .opening-cinematic,.opening-stage-fire-response .opening-choice-panel{left:auto;right:10px}
+  .opening-stage-door-cooperation .opening-cinematic{left:10px;right:auto}
+  .opening-stage-lantern-recall .opening-cinematic{left:auto;right:10px}
+  .mnemonic-trace{left:10px;right:auto;top:58px;bottom:auto;width:280px;padding:.45rem .55rem .45rem 3.3rem}.mnemonic-trace:before{left:10px;width:30px;height:30px}.mnemonic-trace strong{font-size:.78rem}.mnemonic-trace p{font-size:.52rem}
+  .opening-stage-fire-pain .temperament-instrument,.opening-stage-lantern-recall .temperament-instrument{display:none}
+  .opening-stage-door-cooperation .temperament-instrument{left:10px;right:auto;top:auto;bottom:8px;width:300px}
+  .opening-stage-fire-pain .opening-subtitle,.opening-stage-fire-response .opening-subtitle,.opening-stage-door-cooperation .opening-subtitle,.opening-stage-lantern-recall .opening-subtitle{display:none!important}
+  .phase1-burner{left:27%;top:48%;transform:scale(.62);transform-origin:bottom center}.phase1-door-mechanism{right:4%;top:37%;transform:scale(.62);transform-origin:bottom right}.phase1-exterior-lantern{right:18%;top:31%;transform:scale(.58);transform-origin:bottom center}
+}
+
+@media(prefers-reduced-motion:reduce){.phase1-burner i,.phase1-burner span,.phase1-door-mechanism:before,.phase1-exterior-lantern i,.mnemonic-trace,.opening-creature.performance-observing-fire .opening-creature-body,.opening-creature.performance-fire-recoil .opening-creature-body,.opening-creature.performance-following .opening-creature-body,.opening-creature.performance-cooperate .opening-creature-body,.opening-creature.performance-recall-avoid .opening-creature-body{animation:none!important}}
+
+/* Phase 1 evaluation corrections: causal staging stays readable without explanatory copy. */
+.phase1-contact-flare,.phase1-door-action{position:absolute;z-index:31;display:none;pointer-events:none}
+.opening-stage-fire-lesson .phase1-burner i,.opening-stage-fire-lesson .phase1-burner span{opacity:0;animation:none}
+.opening-stage-fire-lesson .opening-world:after{background:linear-gradient(90deg,#02040965,transparent 23% 78%,#02030872)}
+.opening-stage-fire-lesson.fire-is-igniting .phase1-burner i{opacity:1;animation:phase1Ignite .9s cubic-bezier(.18,.8,.2,1) both,phase1Flame 1.45s .9s ease-in-out infinite}
+.opening-stage-fire-lesson.fire-is-igniting .phase1-burner span{opacity:1;animation:phase1IgnitionGlow .9s ease-out both}
+.opening-stage-fire-lesson.fire-is-igniting .opening-world:after,.opening-stage-fire-pain .opening-world:after,.opening-stage-fire-response .opening-world:after{background:radial-gradient(circle at 29% 59%,#e5b75a38,transparent 18%),linear-gradient(90deg,#02040965,transparent 23% 78%,#02030872)}
+.opening-stage-fire-pain .phase1-contact-flare{display:block;left:28.5%;top:57%;width:105px;height:90px;filter:drop-shadow(0 0 10px #ffd77c);animation:phase1ContactFlash 1.35s ease-out both}
+.phase1-contact-flare:before{content:'';position:absolute;left:10px;top:34px;width:68px;height:4px;background:linear-gradient(90deg,#fff3b8,#eda957 34%,#7bd59f 62%,transparent);transform:rotate(-8deg);box-shadow:0 0 9px #ffd778}
+.phase1-contact-flare i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe6a0;box-shadow:0 0 8px #f4ba61}.phase1-contact-flare i:nth-child(1){left:30px;top:22px}.phase1-contact-flare i:nth-child(2){left:49px;top:42px}.phase1-contact-flare i:nth-child(3){left:69px;top:26px}
+.opening-stage-fire-pain .opening-creature{left:40%!important}.opening-stage-fire-pain .opening-doctor{left:17%!important}
+.opening-creature.performance-fire-recoil .opening-creature-body{animation:phase1ContactRecoil 1.35s cubic-bezier(.18,.75,.22,1) both}
+
+@keyframes phase1Ignite{0%{opacity:0;transform:translateY(18px) scale(.12,.04)}24%{opacity:1;transform:translateY(7px) scale(.42,.32)}58%{transform:translateY(-8px) scale(1.35,1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes phase1IgnitionGlow{0%{opacity:0;transform:scale(.18)}55%{opacity:.92;transform:scale(1.18)}100%{opacity:.62;transform:scale(1)}}
+@keyframes phase1ContactFlash{0%,24%{opacity:1;transform:translateX(0) scale(.72)}38%{opacity:1;transform:translateX(14px) scale(1.2)}64%,100%{opacity:0;transform:translateX(-15px) scale(.55)}}
+@keyframes phase1ContactRecoil{0%,28%{transform:translateX(-68px) rotate(-2.5deg) scale(1.015)}38%{transform:translateX(-74px) rotate(-3deg) scale(1.025)}62%{transform:translateX(38px) rotate(2.2deg)}100%{transform:translateX(30px) rotate(.8deg)}}
+
+.opening-stage-door-cooperation .phase1-door-mechanism:before{animation:none}
+.door-outcome-cooperate.opening-stage-door-cooperation .opening-creature{left:78%!important}.door-outcome-cooperate.opening-stage-door-cooperation .opening-doctor{left:87%!important}
+.door-outcome-hesitate.opening-stage-door-cooperation .opening-creature{left:65%!important}.door-outcome-hesitate.opening-stage-door-cooperation .opening-doctor{left:87%!important}
+.door-outcome-refuse.opening-stage-door-cooperation .opening-creature{left:55%!important}.door-outcome-refuse.opening-stage-door-cooperation .opening-doctor{left:87%!important}
+.opening-stage-door-cooperation.door-is-resolving .phase1-door-action{display:block;right:5.7%;top:48%;width:150px;height:190px}
+.phase1-door-action:before,.phase1-door-action:after{content:'';position:absolute;right:30px;top:34px;width:82px;height:82px;border:2px solid #e0bb73;border-radius:50%;opacity:.72;box-shadow:0 0 18px #d9a85c55}
+.phase1-door-action:after{right:67px;top:70px;width:78px;height:4px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#ffe19c);transform-origin:right center}
+.phase1-door-action i{position:absolute;right:65px;top:36px;width:7px;height:112px;background:linear-gradient(#e1bd79,#4d3d2b);transform-origin:50% 70%}.phase1-door-action span{position:absolute;inset:-20px;background:radial-gradient(circle,#d8ae5732,transparent 62%)}
+.door-is-resolving.door-outcome-cooperate .phase1-door-mechanism:before{animation:phase1CoopGear 1.45s ease-in-out both}.door-is-resolving.door-outcome-cooperate .phase1-door-mechanism:after{animation:phase1CoopLever 1.45s ease-in-out both}.door-is-resolving.door-outcome-cooperate .opening-creature-body{animation:phase1CoopLift 1.45s ease-in-out both}.door-is-resolving.door-outcome-cooperate .opening-doctor img{animation:phase1DoctorLift 1.45s ease-in-out both}
+.door-is-resolving.door-outcome-hesitate .phase1-door-mechanism:before{animation:phase1DemonstrateGear 1.45s ease-in-out both}.door-is-resolving.door-outcome-hesitate .phase1-door-mechanism:after{animation:phase1DemonstrateLever 1.45s ease-in-out both}.door-is-resolving.door-outcome-hesitate .opening-creature-body{animation:phase1WatchThenHelp 1.45s ease-in-out both}.door-is-resolving.door-outcome-hesitate .opening-doctor img{animation:phase1DoctorCrank 1.45s ease-in-out both}
+.door-is-resolving.door-outcome-refuse .phase1-door-mechanism:before{animation:phase1SoloGear 1.45s linear both}.door-is-resolving.door-outcome-refuse .phase1-door-mechanism:after{animation:phase1SoloLever .48s ease-in-out 3}.door-is-resolving.door-outcome-refuse .opening-creature-body{animation:phase1HoldBack 1.45s ease-out both}.door-is-resolving.door-outcome-refuse .opening-doctor img{animation:phase1DoctorCrank .48s ease-in-out 3}
+
+@keyframes phase1CoopGear{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(25deg) translateY(-6px)}100%{transform:rotate(62deg) translateY(-13px)}}
+@keyframes phase1CoopLever{to{transform:rotate(18deg) translateY(-12px)}}@keyframes phase1CoopLift{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(28px) translateY(5px) rotate(2deg)}100%{transform:translateX(38px) translateY(-13px) rotate(-1deg)}}
+@keyframes phase1DoctorLift{35%{transform:translate(9px,5px) rotate(2deg)}100%{transform:translate(16px,-10px) rotate(-1deg)}}
+@keyframes phase1DemonstrateGear{0%,30%{transform:rotate(0)}65%{transform:rotate(28deg)}100%{transform:rotate(55deg)}}@keyframes phase1DemonstrateLever{0%,30%{transform:rotate(-26deg)}65%{transform:rotate(8deg)}100%{transform:rotate(22deg)}}
+@keyframes phase1WatchThenHelp{0%,43%{transform:translateX(0) rotate(-1deg)}70%{transform:translateX(72px) rotate(1deg)}100%{transform:translateX(94px) translateY(-7px)}}
+@keyframes phase1DoctorCrank{0%,100%{transform:rotate(0)}50%{transform:translateY(7px) rotate(3deg)}}@keyframes phase1SoloGear{to{transform:rotate(95deg)}}@keyframes phase1SoloLever{50%{transform:rotate(22deg)}}@keyframes phase1HoldBack{to{transform:translateX(-24px) rotate(-1.5deg)}}
+
+.opening-stage-lantern-recall .opening-creature{left:61%!important}.opening-stage-lantern-recall .opening-doctor{left:46%!important}.opening-stage-lantern-recall .phase1-exterior-lantern{z-index:26}
+.opening-creature.performance-recall-avoid .opening-creature-body{animation:phase1MeaningfulAvoid 1.15s cubic-bezier(.18,.8,.22,1) both}
+@keyframes phase1MeaningfulAvoid{0%,25%{transform:translateX(18px) rotate(1deg)}65%{transform:translateX(-42px) rotate(-2deg)}100%{transform:translateX(-62px) rotate(-1deg)}}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-stage-fire-pain .opening-creature{left:45%!important}.opening-stage-fire-pain .opening-doctor{left:82%!important}
+  .door-outcome-cooperate.opening-stage-door-cooperation .opening-creature{left:60%!important}.door-outcome-hesitate.opening-stage-door-cooperation .opening-creature{left:48%!important}.door-outcome-refuse.opening-stage-door-cooperation .opening-creature{left:36%!important}.opening-stage-door-cooperation .opening-doctor{left:84%!important}
+  .opening-stage-lantern-recall .opening-creature{left:52%!important}.opening-stage-lantern-recall .opening-doctor{left:20%!important}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-stage-fire-pain .opening-creature{left:50%!important}.opening-stage-fire-pain .opening-doctor{left:82%!important}
+  .door-outcome-cooperate.opening-stage-door-cooperation .opening-creature{left:47%!important}.door-outcome-hesitate.opening-stage-door-cooperation .opening-creature{left:35%!important}.door-outcome-refuse.opening-stage-door-cooperation .opening-creature{left:24%!important}.opening-stage-door-cooperation .opening-doctor{left:80%!important}
+  .opening-stage-lantern-recall .opening-creature{left:50%!important}.opening-stage-lantern-recall .opening-doctor{left:22%!important}
+}
+
+@media(max-width:370px) and (orientation:portrait){
+  .opening-stage-fire-pain .mnemonic-trace{top:auto;bottom:212px;height:46px;padding:.32rem .5rem .32rem 3.15rem}.opening-stage-lantern-recall .mnemonic-trace{top:auto;bottom:232px;height:46px;padding:.32rem .5rem .32rem 3.15rem}
+  .mnemonic-trace:before{left:11px;width:29px;height:29px}.mnemonic-trace small{font-size:.4rem}.mnemonic-trace strong{font-size:.76rem}.mnemonic-trace p{display:none}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-stage-exterior-threshold .opening-creature{left:var(--opening-creature-x)!important}
+  .door-outcome-cooperate.opening-stage-door-cooperation .opening-creature{left:73%!important}.door-outcome-hesitate.opening-stage-door-cooperation .opening-creature{left:63%!important}.door-outcome-refuse.opening-stage-door-cooperation .opening-creature{left:53%!important}.opening-stage-door-cooperation .opening-doctor{left:90%!important}
+  .opening-stage-lantern-recall .opening-creature{left:16%!important}.opening-stage-lantern-recall .opening-doctor{left:38%!important}.opening-stage-lantern-recall .phase1-exterior-lantern{left:42%;right:auto}.opening-stage-lantern-recall .opening-cinematic{left:auto;right:10px}
+}
+
+@media(prefers-reduced-motion:reduce){.phase1-contact-flare,.phase1-door-action,.door-is-resolving .opening-creature-body,.door-is-resolving .opening-doctor img,.door-is-resolving .phase1-door-mechanism:before,.door-is-resolving .phase1-door-mechanism:after{animation:none!important}}
+
+/* Phase 1 final causal staging: the visible hand meets fire and recall keeps distinct actor lanes. */
+.opening-stage-fire-pain .phase1-burner{z-index:25}
+.opening-stage-fire-pain .phase1-contact-flare:before{left:28px;width:32px}
+@media(min-width:1051px){
+  .opening-stage-fire-pain .phase1-burner{left:34.3%;top:55.5%}
+  .opening-stage-fire-pain .phase1-contact-flare{left:34.5%;top:55.5%}
+}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .opening-stage-fire-pain .phase1-burner{left:36.5%;top:69.5%}
+  .opening-stage-fire-pain .phase1-contact-flare{left:36.5%;top:69.5%}
+  .opening-stage-lantern-recall .opening-creature{left:64%!important}
+  .opening-stage-lantern-recall .opening-doctor{left:18%!important}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .opening-stage-fire-pain .phase1-burner{left:32%;top:55.5%}
+  .opening-stage-fire-pain .phase1-contact-flare{left:31.5%;top:55.5%}
+  .opening-stage-lantern-recall .opening-creature{left:76%!important}
+  .opening-stage-lantern-recall .opening-doctor{left:18%!important}
+}
+
+@media(max-width:760px) and (orientation:portrait) and (min-height:700px){
+  .opening-stage-fire-pain .phase1-burner{top:66%}
+  .opening-stage-fire-pain .phase1-contact-flare{top:66%}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .opening-stage-fire-pain .phase1-burner{left:30%;top:44%}
+  .opening-stage-fire-pain .phase1-contact-flare{left:28%;top:57%}
+  .opening-stage-lantern-recall .opening-creature{left:25%!important}
+  .opening-stage-lantern-recall .opening-doctor{left:43%!important}
+}
+
+/* Phase 2 rendered-validation corrections: keep anticipation clear and use the full responsive stage. */
+.sound-experiment .experiment-trace{left:auto!important;right:28px!important;top:88px!important;bottom:auto!important;width:min(390px,34vw)!important}
+.sound-stage-anticipation-retest .experiment-temperament{display:none!important}
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .sound-experiment .sound-world{height:100dvh!important}
+  .sound-experiment .experiment-creature,.sound-experiment .experiment-doctor{top:94%!important}
+  .sound-experiment .experiment-trace{right:18px!important;top:80px!important;width:360px!important}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .sound-experiment .sound-world{height:100dvh!important}
+  .sound-experiment .experiment-creature,.sound-experiment .experiment-doctor{top:93%!important}
+  .sound-stage-briefing .experiment-creature,.sound-stage-observe-response .experiment-creature,.sound-stage-treatment-decision .experiment-creature,.sound-stage-conclusion .experiment-creature,
+  .sound-stage-briefing .experiment-doctor,.sound-stage-observe-response .experiment-doctor,.sound-stage-treatment-decision .experiment-doctor,.sound-stage-conclusion .experiment-doctor{top:55%!important}
+  .sound-experiment .experiment-temperament{display:none!important}
+  .sound-experiment .experiment-trace{display:none!important}
+}
+@media(max-width:760px) and (orientation:landscape){
+  .sound-experiment .sound-world{height:100dvh!important}
+  .sound-experiment .experiment-creature,.sound-experiment .experiment-doctor{top:96%!important}
+  .sound-experiment .experiment-temperament{display:none!important}
+  .sound-experiment .experiment-trace{left:auto!important;right:8px!important;top:54px!important;width:48vw!important}
+}
+
+/* Phase 2 evaluation refinement: keep the laboratory, performance, and protocol legible. */
+.sound-experiment .lab-backdrop{
+  background-image:var(--opening-background);
+  background-position:center;
+  background-size:cover;
+  filter:blur(18px) brightness(.3) saturate(.82);
+}
+.sound-experiment .scene-art{
+  background-image:var(--opening-background)!important;
+  background-position:center bottom!important;
+  background-size:cover!important;
+  filter:saturate(.86) brightness(.68) contrast(1.11)!important;
+}
+.sound-experiment .sound-world:after{
+  background:radial-gradient(ellipse at 27% 58%,#66d09e24,transparent 25%),radial-gradient(ellipse at 64% 68%,#d8ac5a18,transparent 28%),linear-gradient(90deg,#0204096e,transparent 15% 84%,#0203085c);
+}
+
+.sound-stage-briefing .experiment-console,
+.sound-stage-observe-response .experiment-console,
+.sound-stage-treatment-decision .experiment-console,
+.sound-stage-conclusion .experiment-console{opacity:.48;filter:drop-shadow(0 22px 22px #000a) brightness(.72)}
+.sound-stage-briefing .experiment-creature,
+.sound-stage-observe-response .experiment-creature,
+.sound-stage-treatment-decision .experiment-creature,
+.sound-stage-conclusion .experiment-creature{z-index:29}
+.sound-stage-briefing .experiment-doctor,
+.sound-stage-observe-response .experiment-doctor,
+.sound-stage-treatment-decision .experiment-doctor,
+.sound-stage-conclusion .experiment-doctor{z-index:30;left:68%!important}
+.sound-stage-briefing .experiment-stage-panel,
+.sound-stage-observe-response .experiment-stage-panel,
+.sound-stage-treatment-decision .experiment-treatment,
+.sound-stage-conclusion .experiment-stage-panel{
+  left:32px!important;
+  right:auto!important;
+  border-left:3px solid var(--brass)!important;
+  border-right:1px solid #675548!important;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)!important;
+}
+.sound-stage-briefing.participation-cooperate .experiment-creature,
+.sound-stage-observe-response.participation-cooperate .experiment-creature,
+.sound-stage-treatment-decision.participation-cooperate .experiment-creature,
+.sound-stage-conclusion.participation-cooperate .experiment-creature{left:82%!important}
+.sound-stage-briefing.participation-hesitate .experiment-creature,
+.sound-stage-observe-response.participation-hesitate .experiment-creature,
+.sound-stage-treatment-decision.participation-hesitate .experiment-creature,
+.sound-stage-conclusion.participation-hesitate .experiment-creature{left:86%!important}
+.sound-stage-briefing.participation-refuse-proximity .experiment-creature,
+.sound-stage-observe-response.participation-refuse-proximity .experiment-creature,
+.sound-stage-treatment-decision.participation-refuse-proximity .experiment-creature,
+.sound-stage-conclusion.participation-refuse-proximity .experiment-creature{left:90%!important}
+
+.experiment-creature.performance-anticipation-watch .opening-creature-body{
+  transform:translateX(-13px) rotate(-2deg);
+  transform-origin:46% 96%;
+  animation:phase2WatchTheHand 2.8s ease-in-out infinite;
+}
+.experiment-creature.performance-brace .opening-creature-body{
+  transform:translateX(8px) rotate(1.8deg) scaleY(.95);
+  transform-origin:56% 96%;
+  animation:phase2BraceBeforeSound 1.8s ease-in-out infinite;
+}
+.experiment-creature.performance-pre-emptive-retreat .opening-creature-body{
+  transform:translateX(32px) rotate(2.4deg);
+  transform-origin:58% 96%;
+  animation:phase2RetreatBeforeSound 1.15s ease-out both;
+}
+.sound-stage-anticipation-retest:not(.anticipation-is-settled) .experiment-console{filter:drop-shadow(0 22px 24px #000d) brightness(.72)}
+.sound-stage-anticipation-retest:not(.anticipation-is-settled) .console-trigger{filter:saturate(.2) brightness(.48)}
+@keyframes phase2WatchTheHand{0%,100%{transform:translateX(-11px) rotate(-1.6deg)}50%{transform:translateX(-18px) rotate(-2.8deg)}}
+@keyframes phase2BraceBeforeSound{0%,100%{transform:translateX(6px) rotate(1.2deg) scaleY(.96)}50%{transform:translateX(12px) rotate(2.2deg) scaleY(.93)}}
+@keyframes phase2RetreatBeforeSound{0%{transform:translateX(7px) rotate(.4deg)}100%{transform:translateX(32px) rotate(2.4deg)}}
+
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){
+  .sound-stage-briefing .experiment-stage-panel,
+  .sound-stage-observe-response .experiment-stage-panel,
+  .sound-stage-treatment-decision .experiment-treatment,
+  .sound-stage-conclusion .experiment-stage-panel{left:18px!important;right:auto!important;width:min(390px,47vw)}
+  .sound-stage-briefing .experiment-doctor,
+  .sound-stage-observe-response .experiment-doctor,
+  .sound-stage-treatment-decision .experiment-doctor,
+  .sound-stage-conclusion .experiment-doctor{left:68%!important;width:250px!important}
+  .sound-stage-briefing .experiment-creature,
+  .sound-stage-observe-response .experiment-creature,
+  .sound-stage-treatment-decision .experiment-creature,
+  .sound-stage-conclusion .experiment-creature{width:230px!important}
+  .sound-stage-anticipation-retest .experiment-creature.performance-pre-emptive-retreat{left:78%!important}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+  .sound-experiment .scene-art{background-position:46% bottom!important;filter:saturate(.84) brightness(.61) contrast(1.12)!important}
+  .sound-stage-briefing .experiment-stage-panel,
+  .sound-stage-observe-response .experiment-stage-panel,
+  .sound-stage-treatment-decision .experiment-treatment,
+  .sound-stage-conclusion .experiment-stage-panel{
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    border-left:0!important;
+    border-right:0!important;
+    border-top:2px solid var(--brass)!important;
+    clip-path:none!important;
+  }
+  .sound-stage-briefing .experiment-doctor,
+  .sound-stage-observe-response .experiment-doctor,
+  .sound-stage-treatment-decision .experiment-doctor,
+  .sound-stage-conclusion .experiment-doctor{left:27%!important;top:55%!important}
+  .sound-stage-briefing.participation-cooperate .experiment-creature,
+  .sound-stage-observe-response.participation-cooperate .experiment-creature,
+  .sound-stage-treatment-decision.participation-cooperate .experiment-creature,
+  .sound-stage-conclusion.participation-cooperate .experiment-creature{left:49%!important;top:55%!important}
+  .sound-stage-briefing.participation-hesitate .experiment-creature,
+  .sound-stage-observe-response.participation-hesitate .experiment-creature,
+  .sound-stage-treatment-decision.participation-hesitate .experiment-creature,
+  .sound-stage-conclusion.participation-hesitate .experiment-creature{left:64%!important;top:55%!important}
+  .sound-stage-briefing.participation-refuse-proximity .experiment-creature,
+  .sound-stage-observe-response.participation-refuse-proximity .experiment-creature,
+  .sound-stage-treatment-decision.participation-refuse-proximity .experiment-creature,
+  .sound-stage-conclusion.participation-refuse-proximity .experiment-creature{left:79%!important;top:55%!important}
+  .sound-stage-anticipation-retest .experiment-creature.performance-pre-emptive-retreat{left:70%!important}
+}
+
+@media(max-width:760px) and (orientation:landscape){
+  .sound-experiment .scene-art{background-position:center bottom!important;filter:saturate(.84) brightness(.64) contrast(1.12)!important}
+  .sound-stage-briefing .experiment-stage-panel,
+  .sound-stage-observe-response .experiment-stage-panel,
+  .sound-stage-treatment-decision .experiment-treatment,
+  .sound-stage-conclusion .experiment-stage-panel{
+    left:0!important;
+    right:auto!important;
+    width:46%!important;
+    top:auto!important;
+    bottom:0!important;
+    border-left:0!important;
+    border-right:2px solid var(--brass)!important;
+    clip-path:none!important;
+  }
+  .sound-stage-briefing .experiment-doctor,
+  .sound-stage-observe-response .experiment-doctor,
+  .sound-stage-treatment-decision .experiment-doctor,
+  .sound-stage-conclusion .experiment-doctor{left:60%!important;top:96%!important}
+  .sound-stage-briefing.participation-cooperate .experiment-creature,
+  .sound-stage-observe-response.participation-cooperate .experiment-creature,
+  .sound-stage-treatment-decision.participation-cooperate .experiment-creature,
+  .sound-stage-conclusion.participation-cooperate .experiment-creature{left:75%!important;top:96%!important}
+  .sound-stage-briefing.participation-hesitate .experiment-creature,
+  .sound-stage-observe-response.participation-hesitate .experiment-creature,
+  .sound-stage-treatment-decision.participation-hesitate .experiment-creature,
+  .sound-stage-conclusion.participation-hesitate .experiment-creature{left:82%!important;top:96%!important}
+  .sound-stage-briefing.participation-refuse-proximity .experiment-creature,
+  .sound-stage-observe-response.participation-refuse-proximity .experiment-creature,
+  .sound-stage-treatment-decision.participation-refuse-proximity .experiment-creature,
+  .sound-stage-conclusion.participation-refuse-proximity .experiment-creature{left:89%!important;top:96%!important}
+}
+
+@media(max-width:370px) and (orientation:portrait){
+  .sound-experiment .experiment-creature,.sound-experiment .experiment-doctor{top:97%!important}
+  .sound-stage-briefing .experiment-creature,.sound-stage-observe-response .experiment-creature,.sound-stage-treatment-decision .experiment-creature,.sound-stage-conclusion .experiment-creature,
+  .sound-stage-briefing .experiment-doctor,.sound-stage-observe-response .experiment-doctor,.sound-stage-treatment-decision .experiment-doctor,.sound-stage-conclusion .experiment-doctor{top:55%!important}
+  .sound-stage-approach-console .story-interact{top:auto;bottom:122px;left:10px;transform:none}
+}
+
+/* Phase 3 — The Fallen Conduit. A physical obstruction, not a dialogue skin. */
+.environmental-puzzle{--puzzle-copper:#a77543;--puzzle-arc:#91cfff;--puzzle-safe:#72ce98;--puzzle-danger:#b95f52;--puzzle-iron:#17191b}
+.environmental-puzzle .lab-backdrop{background-image:var(--opening-background);background-position:center;filter:blur(20px) brightness(.24) saturate(.72)}
+.environmental-puzzle .puzzle-world{left:0;top:0;width:100vw;height:100dvh;transform:none;background:#05070b}
+.environmental-puzzle .scene-art{background-image:var(--opening-background)!important;background-size:cover!important;background-position:center bottom!important;filter:saturate(.76) brightness(.53) contrast(1.18)!important}
+.environmental-puzzle .puzzle-world:after{content:'';position:absolute;z-index:11;inset:0;pointer-events:none;background:radial-gradient(ellipse at 25% 55%,#43d08a1a,transparent 26%),radial-gradient(ellipse at 66% 46%,#76baff20,transparent 29%),linear-gradient(90deg,#020409a8,transparent 17% 82%,#0203088f),linear-gradient(180deg,#01040a2c,transparent 55%,#010309b8)}
+.environmental-puzzle .chemical-bloom{left:-9%;bottom:-4%;width:48%;height:62%;opacity:.62}.environmental-puzzle .candle-bloom{right:2%;top:15%;opacity:.46}
+.puzzle-impact-flash{position:absolute;z-index:15;inset:0;pointer-events:none;background:radial-gradient(circle at 63% 34%,#d9e9ffdc,transparent 34%),linear-gradient(110deg,transparent 40%,#a7cfff42 51%,transparent 63%);mix-blend-mode:screen;opacity:0}
+.puzzle-stage-aftershock .puzzle-impact-flash{animation:puzzleImpactFlash 1.4s ease-out both}.puzzle-stage-aftershock .storm-flash{animation:puzzleStormStrike 4.8s steps(1) infinite}
+.puzzle-steam{position:absolute;z-index:18;left:55%;top:30%;width:28%;height:35%;pointer-events:none;filter:blur(10px);opacity:.4}.puzzle-steam i{position:absolute;bottom:0;width:22%;height:75%;border-radius:50%;background:linear-gradient(0deg,#9bb4b34d,transparent);animation:puzzleSteam 4.2s ease-in-out infinite}.puzzle-steam i:nth-child(2){left:35%;height:94%;animation-delay:-1.7s}.puzzle-steam i:nth-child(3){left:68%;height:66%;animation-delay:-3s}
+.puzzle-carriage{position:absolute;z-index:21;left:39%;top:16%;width:48%;height:61%;pointer-events:none;transform-origin:78% 30%;filter:drop-shadow(0 26px 18px #000e);transition:transform 1.1s cubic-bezier(.2,.82,.18,1),opacity .9s ease}
+.carriage-rail{position:absolute;left:0;right:0;top:5%;height:16px;background:linear-gradient(#65513c,#171a1d 36%,#090b0d 60%,#9b7449 66%,#17191b);border:1px solid #8b704c;box-shadow:0 4px 0 #050607,0 8px 18px #000c}.carriage-rail:before,.carriage-rail:after{content:'';position:absolute;top:-8px;width:46px;height:30px;border:6px double #5e503f;background:#141619;border-radius:4px}.carriage-rail:before{left:14%}.carriage-rail:after{right:9%}
+.carriage-chain{position:absolute;top:7%;width:8px;height:50%;background:repeating-linear-gradient(0deg,#17191b 0 6px,#9b7c54 7px 11px,#0b0d0f 12px 17px);border-left:1px solid #b38c58;filter:drop-shadow(3px 3px 3px #000)}.chain-a{left:22%;transform:rotate(-8deg);transform-origin:top}.chain-b{right:18%;transform:rotate(9deg);transform-origin:top}
+.carriage-beam{position:absolute;left:13%;top:40%;width:74%;height:17%;background:linear-gradient(180deg,#554537,#171a1d 24%,#090b0e 68%,#6f563b 72%,#151719);border:2px solid #806647;box-shadow:inset 0 0 0 3px #080a0c,inset 0 5px #bc8d4b24,0 16px 18px #000c;clip-path:polygon(1% 0,96% 5%,100% 31%,96% 100%,4% 93%,0 62%)}.beam-a{transform:rotate(9deg)}.beam-b{top:52%;left:18%;width:69%;transform:rotate(-12deg);opacity:.9}
+.carriage-coil{position:absolute;z-index:2;left:35%;top:27%;width:35%;height:39%;border:8px solid #201b17;border-radius:48%;background:radial-gradient(ellipse,#081014 24%,#31251c 26% 40%,#090b0d 42%);box-shadow:inset 0 0 0 3px #8b6338,0 0 30px #75baff38;transform:rotate(8deg)}.carriage-coil i{position:absolute;inset:7%;border:3px solid #a96f37;border-radius:50%;box-shadow:0 0 7px #d29b574f}.carriage-coil i:nth-child(2){inset:18%}.carriage-coil i:nth-child(3){inset:30%}.carriage-coil i:nth-child(4){inset:42%;background:#92c9e733;border-color:#d5b56f}
+.carriage-arc{position:absolute;z-index:4;width:3px;height:31%;background:#d8efff;clip-path:polygon(50% 0,100% 27%,22% 43%,80% 62%,0 100%,40% 66%,0 46%);filter:drop-shadow(0 0 6px var(--puzzle-arc));animation:puzzleArc .42s steps(2) infinite}.arc-a{left:28%;top:40%;transform:rotate(24deg)}.arc-b{right:21%;top:33%;height:24%;transform:rotate(-28deg);animation-delay:-.2s}.puzzle-stage-request-strength .carriage-arc,.puzzle-stage-history-answers .carriage-arc,.puzzle-stage-prepare-solution .carriage-arc,.puzzle-stage-resolve-obstruction .carriage-arc,.puzzle-stage-cross-threshold .carriage-arc,.puzzle-stage-conclusion .carriage-arc{display:none}
+.carriage-dust{position:absolute;left:8%;right:1%;bottom:3%;height:28%;background:radial-gradient(ellipse at 50% 100%,#b6a07c35,transparent 64%);filter:blur(12px);opacity:.7;animation:puzzleDust 5s ease-in-out infinite}
+.carriage-counterweight{position:absolute;right:2%;top:12%;width:11%;height:31%;display:grid;place-items:center;background:linear-gradient(90deg,#0a0c0e,#4e4032 26%,#171a1d 55%,#80603e 58%,#111316);border:2px solid #80674a;box-shadow:0 15px 13px #000d,inset 0 0 0 4px #0b0d0f;color:#d1aa67}.carriage-counterweight:before{content:'';position:absolute;left:50%;bottom:100%;width:5px;height:70%;background:repeating-linear-gradient(#8e704c 0 5px,#17191b 6px 11px)}.carriage-counterweight i{position:absolute;inset:9%;border:1px solid #8d704d}.carriage-counterweight b{font:700 .7rem var(--ui);letter-spacing:.1em}
+.puzzle-carriage.is-cleared.solution-cooperative-lift{transform:translateY(-41%) rotate(-4deg)}.puzzle-carriage.is-cleared.solution-guarded-lift{transform:translateY(-35%) rotate(-1deg)}.puzzle-carriage.is-cleared.solution-forceful-clearance{transform:translate(34%,17%) rotate(20deg);opacity:.64}
+.puzzle-carriage.is-resolving.solution-cooperative-lift{animation:puzzleSharedLift 1.7s ease-in-out both}.puzzle-carriage.is-resolving.solution-guarded-lift{animation:puzzleSecuredLift 1.7s ease-in-out both}.puzzle-carriage.is-resolving.solution-forceful-clearance{animation:puzzleIronTear 1.7s cubic-bezier(.18,.75,.22,1) both}
+.counterweight-relay{position:absolute;z-index:27;left:4.2%;top:17%;width:27%;height:64%;min-width:350px;min-height:490px;padding:2.5% 2.2% 2%;color:#e9dfcf;background:linear-gradient(112deg,#141719 0 8%,#3a3128 9% 12%,#0d1114 13% 72%,#2a241e 73% 77%,#090b0d 78%),repeating-linear-gradient(90deg,#181a1c 0 9px,#0d1012 10px 16px);border:2px solid #68543b;clip-path:polygon(5% 0,95% 0,100% 7%,98% 94%,92% 100%,8% 100%,2% 94%,0 7%);box-shadow:inset 0 0 0 5px #080b0d,inset 0 0 0 7px #876b4750,inset 20px 0 32px #000b,inset -18px 0 28px #0009,0 28px 28px #000d;filter:brightness(.72);opacity:.62;transition:filter .45s,opacity .45s;pointer-events:none}.counterweight-relay.is-active{filter:brightness(1);opacity:1;pointer-events:auto}.counterweight-relay.is-restored{filter:brightness(.84) saturate(.9);opacity:.84}
+.counterweight-relay:before,.counterweight-relay:after{content:'';position:absolute;left:7%;right:7%;height:2px;background:linear-gradient(90deg,#4a3827,#bd955b,#493623);box-shadow:0 2px #000}.counterweight-relay:before{top:22%}.counterweight-relay:after{bottom:15%}
+.counterweight-relay header{height:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.45rem;background:linear-gradient(180deg,#634a2d,#31251b);border:1px solid #9a7747;box-shadow:inset 0 0 0 3px #1c1712,0 5px 8px #000b;text-align:center}.counterweight-relay header small{font:600 .43rem var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#bba77f}.counterweight-relay header strong{margin-top:.28rem;font-size:1rem;letter-spacing:.04em;color:#f0dfc4}
+.relay-gauge{position:absolute;left:50%;top:25%;width:42%;height:25%;transform:translateX(-50%);border:7px solid #181818;border-radius:50% 50% 12% 12%;background:radial-gradient(circle at 50% 90%,#62543b 0 3%,transparent 4%),repeating-conic-gradient(from 220deg,#786a50 0 2deg,transparent 2deg 16deg),radial-gradient(ellipse at 50% 88%,#dfd2ae,#746b58 64%,#17191a 65%);box-shadow:0 0 0 2px #8e7045,inset 0 0 18px #0008}.relay-gauge i{position:absolute;left:50%;bottom:12%;width:3px;height:55%;background:#7f2f27;transform-origin:50% 100%;transition:transform .35s ease;box-shadow:0 0 3px #fff}.relay-gauge span{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:700 .38rem var(--ui);letter-spacing:.09em;color:#392f25}
+.relay-sequence{position:absolute;left:8%;right:8%;top:53%;height:28%;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.relay-control{position:relative;min-width:0;padding:.45rem .2rem .35rem;background:linear-gradient(180deg,#3a3025,#151718 74%);border:1px solid #665138;border-bottom:3px solid #07090b;box-shadow:inset 0 1px #c59d5a42,0 4px 7px #000a;text-align:center;cursor:pointer}.relay-control:disabled{cursor:default}.relay-control:not(:disabled):hover,.relay-control:not(:disabled):focus-visible,.relay-control.is-next{border-color:#d2ac68;background:linear-gradient(180deg,#725430,#252019 74%)}.relay-control.is-done{border-color:#4f8d68;background:linear-gradient(180deg,#335743,#101915 74%)}.relay-control i,.relay-control b,.relay-control span,.relay-control em{display:block}.relay-control i{width:25px;height:25px;margin:0 auto .28rem;display:grid;place-items:center;border:1px solid #a2804e;border-radius:50%;font:700 .47rem var(--ui);font-style:normal;color:#e0bb73}.relay-control b{font-size:.68rem;line-height:1.05}.relay-control span{margin-top:.18rem;font:600 .34rem/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:#958a7c}.relay-control em{position:absolute;right:4px;top:4px;font:700 .42rem var(--ui);font-style:normal;color:#bca172}.relay-control.is-done em{color:#75d19a}
+.counterweight-relay footer{position:absolute;left:8%;right:8%;bottom:4.5%;min-height:8%;display:flex;align-items:center;gap:.45rem;padding:.42rem .5rem;border:1px solid #463a2b;background:#070a0b;color:#9e9484}.counterweight-relay footer i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#c06851;box-shadow:0 0 8px #c06851}.counterweight-relay.is-restored footer i{background:#6fcf94;box-shadow:0 0 8px #6fcf94}.counterweight-relay footer span{font:600 .38rem/1.25 var(--ui);letter-spacing:.07em;text-transform:uppercase}
+.puzzle-safety-pawl,.puzzle-emergency-release,.puzzle-threshold{position:absolute;z-index:25;pointer-events:none;filter:drop-shadow(0 12px 10px #000d)}
+.puzzle-safety-pawl{left:43%;top:59%;width:74px;height:92px;opacity:.26}.puzzle-safety-pawl i{position:absolute;left:25px;top:3px;width:20px;height:70px;background:linear-gradient(90deg,#17191b,#af8550 45%,#26211c 66%,#0b0d0e);border:2px solid #7c6344;transform:rotate(-18deg);transform-origin:50% 86%}.puzzle-safety-pawl span,.puzzle-emergency-release span{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 .35rem var(--ui);letter-spacing:.08em;text-align:center;color:#b9a27b}.puzzle-safety-pawl.is-required{opacity:1}.puzzle-safety-pawl.is-engaged i{transform:rotate(24deg);box-shadow:0 0 13px #72ce9870}
+.puzzle-emergency-release{left:10.5%;top:50%;width:78px;height:120px;opacity:.25}.puzzle-emergency-release i{position:absolute;left:33px;top:0;width:10px;height:78px;background:linear-gradient(90deg,#26120f,#c35f50 48%,#3d1713);border:2px solid #8b4f44;transform:rotate(-13deg);transform-origin:50% 90%;box-shadow:0 0 9px #c35f5030}.puzzle-emergency-release i:after{content:'';position:absolute;left:50%;bottom:-15px;width:34px;height:34px;transform:translateX(-50%);border:4px solid #903f36;border-radius:50%;background:#1c0d0c}.puzzle-emergency-release.is-required{opacity:1}.puzzle-emergency-release.is-pulled i{transform:rotate(31deg);box-shadow:0 0 18px #e26758}
+.puzzle-threshold{right:1.5%;top:21%;width:13%;height:58%;border:8px solid #161719;border-bottom:0;background:linear-gradient(90deg,#040609e8,#1013159c 18%,transparent 45%);box-shadow:inset 14px 0 24px #000}.puzzle-threshold:before{content:'';position:absolute;inset:-14px -12px 0;border:2px solid #66523c;border-radius:48% 48% 0 0}.puzzle-threshold span{position:absolute;left:23%;top:5%;bottom:0;width:7px;background:#735b3d;box-shadow:33px 0 #332a22,66px 0 #735b3d}.puzzle-threshold i{position:absolute;inset:0;background:linear-gradient(90deg,#05070bee,#15222b7a);opacity:.92;transition:opacity .7s}.puzzle-threshold.is-open i{opacity:.15}
+.puzzle-doctor{z-index:35!important;width:15%!important;min-width:205px!important;max-width:260px!important;filter:drop-shadow(0 19px 16px #000f) drop-shadow(-7px -4px 9px #5ba9ff3c) drop-shadow(7px -3px 8px #ffb55c2b)!important}.puzzle-creature{z-index:34;width:20.5%;top:86%;filter:drop-shadow(0 20px 17px #000f) drop-shadow(-8px -3px 9px #6cabff2a)}.puzzle-creature .opening-creature-body img{filter:saturate(.8) brightness(.76) contrast(1.12) drop-shadow(-8px -4px 10px #6caeff36) drop-shadow(8px -3px 8px #e3a65b24)}
+.puzzle-creature.performance-impact-startle .opening-creature-body{animation:puzzleStartle .75s cubic-bezier(.16,.8,.22,1) both}.puzzle-creature.performance-watching-wreck .opening-creature-body{animation:puzzleWatch 4.2s ease-in-out infinite}.puzzle-creature.performance-willing-strength .opening-creature-body{animation:puzzleApproach 2.4s ease-in-out infinite}.puzzle-creature.performance-guarded-strength .opening-creature-body{animation:puzzleGuarded 2.6s ease-in-out infinite}.puzzle-creature.performance-defiant-distance .opening-creature-body{animation:puzzleDefiant 3.1s ease-in-out infinite}.puzzle-creature.performance-shared-lift .opening-creature-body,.puzzle-creature.performance-secured-lift .opening-creature-body{animation:puzzleBrace 1.7s ease-in-out both}.puzzle-creature.performance-iron-tear .opening-creature-body{animation:puzzleTear 1.7s cubic-bezier(.18,.82,.22,1) both}.puzzle-creature.performance-cleared-watch .opening-creature-body{animation:openingBreath 5s ease-in-out infinite}
+.puzzle-marker{z-index:38}.puzzle-interact{z-index:96}.puzzle-hud .objective-plaque small{color:var(--puzzle-safe)}.puzzle-hud .journal-button{min-width:140px}.puzzle-stage-panel{width:min(475px,39vw)}.environmental-puzzle.panel-right .puzzle-stage-panel{left:auto;right:32px}.puzzle-stage-panel h2{font-size:clamp(2rem,3.2vw,3.4rem)}
+.puzzle-route-plaque{position:fixed;z-index:63;right:28px;top:92px;width:min(360px,31vw);padding:.85rem 1rem .9rem;background:linear-gradient(145deg,#181319f5,#06080cf5);border:1px solid #6c5941;border-left:4px solid var(--puzzle-safe);box-shadow:0 18px 45px #000e;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}.puzzle-route-plaque.solution-forceful-clearance{border-left-color:var(--puzzle-danger)}.puzzle-route-plaque small,.puzzle-route-plaque strong{display:block}.puzzle-route-plaque small{font:700 .45rem var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#7dca99}.puzzle-route-plaque strong{margin:.18rem 0;font-size:1.1rem;color:#fff1dd}.puzzle-route-plaque p{margin:.2rem 0 0;font-size:.72rem;line-height:1.42;color:#bbb0ad}
+.puzzle-history-trace{left:auto!important;right:28px!important;top:92px!important;bottom:auto!important;width:min(410px,35vw)!important;padding-right:1rem!important}.puzzle-history-trace .primary{margin-top:.62rem;padding:.48rem .68rem;font-size:.52rem}.puzzle-history-trace.solution-forceful-clearance{border-left-color:var(--puzzle-danger)}.puzzle-history-trace.solution-forceful-clearance:before{box-shadow:inset 0 0 0 4px #28191a,0 0 20px #d5685b30}.puzzle-subtitle{bottom:2.2%;max-width:780px}.puzzle-conclusion{width:min(510px,42vw)}.puzzle-fact{flex-wrap:wrap}.puzzle-fact div{min-width:28%}.puzzle-record li.done{color:#d9eedc;border-bottom-color:#57906a}.puzzle-record li.done b{color:#6fd094}
+.puzzle-stage-resolve-obstruction .puzzle-route-plaque,.puzzle-stage-cross-threshold .puzzle-route-plaque{display:none}.environmental-puzzle.is-paused .counterweight-relay,.environmental-puzzle.is-paused .puzzle-carriage,.environmental-puzzle.is-paused .puzzle-route-plaque,.environmental-puzzle.is-paused .puzzle-history-trace{filter:saturate(.5) brightness(.5)}
+@keyframes puzzleImpactFlash{0%{opacity:.92}10%{opacity:.14}18%{opacity:.65}32%,100%{opacity:0}}@keyframes puzzleStormStrike{0%,18%,20%,100%{opacity:0}19%{opacity:.34}}@keyframes puzzleSteam{0%,100%{opacity:.12;transform:translateY(15%) scale(.8)}50%{opacity:.7;transform:translateY(-16%) scale(1.12)}}@keyframes puzzleArc{50%{opacity:.25;transform:rotate(-19deg) scaleY(.74)}}@keyframes puzzleDust{50%{opacity:.36;transform:translateX(3%) scaleX(1.08)}}
+@keyframes puzzleSharedLift{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-14%) rotate(-1deg)}100%{transform:translateY(-41%) rotate(-4deg)}}@keyframes puzzleSecuredLift{0%,18%{transform:translateY(0)}50%{transform:translateY(-10%) rotate(1deg)}100%{transform:translateY(-35%) rotate(-1deg)}}@keyframes puzzleIronTear{0%{transform:translate(0) rotate(0)}24%{transform:translate(-4%,2%) rotate(-4deg)}58%{transform:translate(12%,6%) rotate(7deg)}100%{transform:translate(34%,17%) rotate(20deg);opacity:.64}}
+@keyframes puzzleStartle{0%{transform:translateX(9px) rotate(2deg)}35%{transform:translateX(-15px) rotate(-2deg)}100%{transform:translateX(-5px) rotate(-.5deg)}}@keyframes puzzleWatch{50%{transform:translateX(-4px) rotate(-.6deg)}}@keyframes puzzleApproach{50%{transform:translateX(-7px) rotate(-.7deg)}}@keyframes puzzleGuarded{50%{transform:translateX(6px) rotate(1deg)}}@keyframes puzzleDefiant{50%{transform:translateX(8px) rotate(1.2deg)}}@keyframes puzzleBrace{0%{transform:translateY(7px) rotate(1deg)}45%{transform:translateY(2px) rotate(-1.2deg)}100%{transform:translateY(-5px) rotate(-.4deg)}}@keyframes puzzleTear{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(-12px) rotate(-2deg)}72%{transform:translateX(20px) rotate(2.5deg)}100%{transform:translateX(32px) rotate(1deg)}}
+@media(min-width:761px) and (max-width:1050px) and (orientation:portrait){.environmental-puzzle .scene-art{background-position:48% bottom!important}.counterweight-relay{left:2.5%;top:12%;width:45%;height:52%;min-width:0;min-height:520px;padding:4.5% 3.5% 3%}.puzzle-carriage{left:36%;top:15%;width:63%;height:48%}.puzzle-threshold{right:0;top:17%;width:17%;height:48%}.puzzle-doctor{width:22%!important;min-width:190px!important;max-width:240px!important}.puzzle-creature{width:27%!important}.puzzle-route-plaque,.puzzle-history-trace{right:18px!important;top:78px!important;width:min(360px,45vw)!important}.puzzle-stage-panel{left:18px;width:min(390px,47vw)}.environmental-puzzle.panel-right .puzzle-stage-panel{right:18px}.puzzle-stage-aftershock .puzzle-doctor,.puzzle-stage-inspect-blockage .puzzle-doctor,.puzzle-stage-conclusion .puzzle-doctor{left:55%!important;top:62%!important}.puzzle-stage-aftershock .puzzle-creature,.puzzle-stage-inspect-blockage .puzzle-creature,.puzzle-stage-conclusion .puzzle-creature{left:75%!important;top:62%!important}}
+@media(max-width:760px) and (orientation:portrait){.environmental-puzzle .scene-art{background-position:52% bottom!important;filter:saturate(.76) brightness(.49) contrast(1.2)!important}.counterweight-relay{left:10px;right:10px;top:70px;width:auto;height:48%;min-width:0;min-height:285px;padding:16px 17px 13px;clip-path:polygon(4% 0,96% 0,100% 6%,98% 95%,92% 100%,8% 100%,2% 95%,0 6%)}.counterweight-relay header{height:17%}.counterweight-relay header strong{font-size:.82rem}.relay-gauge{top:24%;width:35%;height:22%;border-width:5px}.relay-sequence{top:49%;height:31%;gap:3px}.relay-control{padding:.3rem .1rem}.relay-control i{width:21px;height:21px;margin-bottom:.15rem}.relay-control b{font-size:.59rem}.relay-control span{display:none}.counterweight-relay footer{bottom:4%;padding:.25rem .35rem}.counterweight-relay footer span{font-size:.32rem}.puzzle-carriage{left:27%;top:31%;width:76%;height:35%}.puzzle-steam{left:43%;top:32%;width:52%;height:25%}.puzzle-threshold{right:-2%;top:33%;width:24%;height:34%;border-width:5px}.puzzle-safety-pawl{left:41%;top:49%;transform:scale(.76)}.puzzle-emergency-release{left:3%;top:43%;transform:scale(.75)}.puzzle-doctor{width:29%!important;min-width:118px!important;max-width:165px!important;top:88%!important}.puzzle-creature{width:37%!important;top:88%!important}.puzzle-creature.performance-defiant-distance{left:78%!important}.puzzle-creature.performance-shared-lift,.puzzle-creature.performance-secured-lift,.puzzle-creature.performance-iron-tear{left:69%!important}.puzzle-stage-aftershock .puzzle-doctor,.puzzle-stage-inspect-blockage .puzzle-doctor,.puzzle-stage-conclusion .puzzle-doctor{left:28%!important;top:57%!important}.puzzle-stage-aftershock .puzzle-creature,.puzzle-stage-inspect-blockage .puzzle-creature,.puzzle-stage-conclusion .puzzle-creature{left:61%!important;top:57%!important;width:31%!important}.puzzle-stage-panel,.environmental-puzzle.panel-right .puzzle-stage-panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:45dvh;overflow:auto;transform:none;padding:1rem 1.05rem 1.1rem;border-left:0;border-right:0;border-top:2px solid var(--brass);clip-path:none}.puzzle-stage-panel h2{font-size:1.72rem}.puzzle-stage-panel p{font-size:.85rem;line-height:1.42}.puzzle-history-trace,.puzzle-route-plaque{left:10px!important;right:10px!important;top:70px!important;width:auto!important;max-width:none!important}.puzzle-history-trace{padding:.6rem .7rem .65rem 3.7rem!important}.puzzle-history-trace:before{left:12px;width:32px;height:32px}.puzzle-history-trace p,.puzzle-route-plaque p{font-size:.64rem}.puzzle-subtitle{left:8px;right:8px;bottom:8px;width:auto;transform:none;padding:.45rem .55rem}.puzzle-subtitle p{font-size:.78rem;line-height:1.28}.puzzle-interact{top:70px;bottom:auto}.puzzle-hud .journal-button span{display:none}.puzzle-hud .journal-button{min-width:0}.puzzle-record{max-height:calc(100dvh - 16px)}.puzzle-stage-aftershock .puzzle-subtitle,.puzzle-stage-inspect-blockage .puzzle-subtitle,.puzzle-stage-conclusion .puzzle-subtitle{display:none}.puzzle-stage-restore-relay .puzzle-doctor,.puzzle-stage-restore-relay .puzzle-creature{opacity:.38}.puzzle-stage-history-answers .counterweight-relay,.puzzle-stage-prepare-solution .counterweight-relay{opacity:.3}}
+@media(max-width:760px) and (orientation:landscape){.environmental-puzzle .scene-art{background-position:center bottom!important}.counterweight-relay{left:8px;top:54px;width:38%;height:76%;min-width:245px;min-height:0;padding:12px 14px 10px}.counterweight-relay header{height:18%}.counterweight-relay header small{font-size:.31rem}.counterweight-relay header strong{font-size:.7rem}.relay-gauge{top:24%;width:32%;height:22%;border-width:4px}.relay-gauge span{font-size:.27rem}.relay-sequence{top:49%;height:32%;gap:2px}.relay-control{padding:.18rem .06rem}.relay-control i{width:17px;height:17px;margin-bottom:.08rem;font-size:.35rem}.relay-control b{font-size:.48rem}.relay-control span{display:none}.counterweight-relay footer{bottom:3%;padding:.2rem}.counterweight-relay footer span{font-size:.27rem}.puzzle-carriage{left:33%;top:14%;width:59%;height:69%}.puzzle-steam{left:47%;top:28%;width:44%;height:35%}.puzzle-threshold{right:-1%;top:17%;width:17%;height:66%;border-width:5px}.puzzle-safety-pawl{left:46%;top:55%;transform:scale(.68)}.puzzle-emergency-release{left:2%;top:42%;transform:scale(.65)}.puzzle-doctor{width:17%!important;min-width:104px!important;max-width:125px!important;top:96%!important}.puzzle-creature{width:22%!important;top:96%!important}.puzzle-creature.performance-defiant-distance{left:87%!important}.puzzle-creature.performance-shared-lift,.puzzle-creature.performance-secured-lift,.puzzle-creature.performance-iron-tear{left:74%!important}.puzzle-stage-panel,.environmental-puzzle.panel-right .puzzle-stage-panel{left:0;right:auto;top:auto;bottom:0;width:45%;max-height:72%;overflow:auto;transform:none;padding:.58rem .72rem .65rem;border-left:0;border-right:2px solid var(--brass);border-top:1px solid var(--brass);clip-path:none}.puzzle-stage-panel>small{font-size:.38rem}.puzzle-stage-panel h2{font-size:1.22rem;margin:.12rem 0 .28rem}.puzzle-stage-panel p{font-size:.66rem;line-height:1.3;margin-bottom:.45rem}.puzzle-stage-panel .primary{padding:.45rem .62rem;font-size:.48rem}.puzzle-history-trace,.puzzle-route-plaque{right:7px!important;left:auto!important;top:52px!important;width:44vw!important;padding:.45rem .55rem .5rem 3.2rem!important}.puzzle-history-trace:before{left:10px;width:28px;height:28px}.puzzle-history-trace small,.puzzle-route-plaque small{font-size:.34rem}.puzzle-history-trace strong,.puzzle-route-plaque strong{font-size:.78rem}.puzzle-history-trace p,.puzzle-route-plaque p{display:none}.puzzle-history-trace .primary{margin-top:.3rem;padding:.3rem .45rem;font-size:.4rem}.puzzle-subtitle{display:none}.puzzle-interact{top:54px;bottom:auto;padding:.3rem .48rem}.puzzle-interact kbd{width:26px;height:26px}.puzzle-hud .journal-button{display:none}.puzzle-record{top:6px;bottom:6px;right:6px;width:48%;padding:1.25rem 1rem}.puzzle-record h2{font-size:1.45rem;margin-bottom:.7rem}.puzzle-stage-aftershock .puzzle-doctor,.puzzle-stage-inspect-blockage .puzzle-doctor,.puzzle-stage-conclusion .puzzle-doctor{left:61%!important}.puzzle-stage-aftershock .puzzle-creature,.puzzle-stage-inspect-blockage .puzzle-creature,.puzzle-stage-conclusion .puzzle-creature{left:80%!important}}
+@media(max-width:370px) and (orientation:portrait){.counterweight-relay{top:64px;height:47%;min-height:272px}.puzzle-carriage{top:30%;height:34%}.puzzle-doctor{min-width:108px!important}.puzzle-creature{width:36%!important}.puzzle-history-trace,.puzzle-route-plaque{top:64px!important}.puzzle-history-trace p,.puzzle-route-plaque p{display:none}.puzzle-interact{top:64px}.puzzle-touch{transform:scale(.88);transform-origin:right bottom}}
+@media(prefers-reduced-motion:reduce){.puzzle-impact-flash,.puzzle-steam i,.carriage-arc,.carriage-dust,.puzzle-carriage,.puzzle-creature .opening-creature-body{animation:none!important;transition:none!important}}
